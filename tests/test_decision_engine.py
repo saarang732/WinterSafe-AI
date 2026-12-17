@@ -366,3 +366,103 @@ def test_no_previous_backup():
     assert explain_backup_change(
         None, None, None
     ) is None
+
+# ---------------------------------------
+# CANCELLATION AND DEPARTURE TESTS
+# ---------------------------------------
+
+def test_departed_candidate_excluded():
+    result = candidate(
+        BACKUP_1, "18:19", OBSERVATIONS[1]
+    )
+
+    assert not result["feasible"]
+
+
+def test_original_departure_passed():
+    result = evaluate(
+        "18:13", OBSERVATIONS[1]
+    )
+
+    assert result.status == "likely_miss"
+
+
+def test_actual_arrival():
+    observation = deepcopy(OBSERVATIONS[0])
+
+    observation["train_state"] = "arrived"
+
+    observation["timing_bounds"] = {
+        "earliest": dt("17:50").isoformat(),
+        "latest": dt("17:50").isoformat(),
+    }
+
+    observation["observed_at"] = (
+        dt("17:50").isoformat()
+    )
+
+    result = evaluate("17:51", observation)
+
+    assert result.ready_earliest == dt("18:02")
+    assert result.ready_latest == dt("18:06")
+    assert result.margin_minutes == 6
+    assert result.status == "on_track"
+
+
+def test_provisional_backup_unsorted_timetable():
+    result = evaluate(
+        "17:35",
+        None,
+        services=list(reversed(SERVICES)),
+    )
+
+    assert result.status == "status_unavailable"
+    assert result.recommended_is_provisional
+    assert result.recommended_run_id == BACKUP_1
+
+
+def test_backup_exact_zero_margin():
+    observation = deepcopy(OBSERVATIONS[0])
+
+    observation["timing_bounds"]["latest"] = (
+        dt("18:02").isoformat()
+    )
+
+    result = candidate(
+        BACKUP_1, "17:35", observation
+    )
+
+    assert result["margin_minutes"] == 0
+    assert result["feasible"]
+
+
+def test_withdrawal_without_replacement():
+    previous = candidate(
+        BACKUP_1, "17:46", OBSERVATIONS[0]
+    )
+
+    current = candidate(
+        BACKUP_1, "17:49", OBSERVATIONS[1]
+    )
+
+    explanation = explain_backup_change(
+        previous,
+        current,
+        None,
+    )
+
+    assert explanation is not None
+    assert explanation["replacement_run_id"] is None
+    assert explanation["margin_lost_minutes"] == 8
+
+
+def test_candidate_evaluation_is_deterministic():
+    first = candidate(
+        BACKUP_1, "17:46", OBSERVATIONS[0]
+    )
+
+    second = candidate(
+        BACKUP_1, "17:46", OBSERVATIONS[0]
+    )
+
+    assert first == second
