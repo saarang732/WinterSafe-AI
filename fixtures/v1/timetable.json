@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "corridor_id": "demo-fog-corridor-v1",
+  "service_date": "2026-12-20",
+  "timezone": "Asia/Kolkata",
+  "utc_offset": "+05:30",
+  "is_synthetic": true,
+  "disclosure": "Synthetic demo corridor, station names, and schedule for WinterSafe AI Fog Mode (Dec 20, 2026 IST).",
+  "stations": {
+    "ORIG_NORTH": {
+      "station_id": "ORIG_NORTH",
+      "name": "Northgate",
+      "role": "origin"
+    },
+    "DEMO_JCT": {
+      "station_id": "DEMO_JCT",
+      "name": "Demo Junction",
+      "role": "interchange"
+    },
+    "DEST_SOUTH": {
+      "station_id": "DEST_SOUTH",
+      "name": "South Terminal",
+      "role": "destination"
+    }
+  },
+  "inbound_services": [
+    {
+      "run_id": "2026-12-20:WS-101",
+      "service_code": "WS-101",
+      "service_name": "WinterSafe Fog Express 101",
+      "origin_station_id": "ORIG_NORTH",
+      "interchange_station_id": "DEMO_JCT",
+      "scheduled_origin_departure": "2026-12-20T16:20:00+05:30",
+      "scheduled_interchange_arrival": "2026-12-20T17:45:00+05:30",
+      "scheduled_platform": "2"
+    }
+  ],
+  "onward_services": [
+    {
+      "run_id": "2026-12-20:WS-212",
+      "service_code": "WS-212",
+      "service_name": "Junction Local 212",
+      "origin_station_id": "DEMO_JCT",
+      "destination_station_id": "DEST_SOUTH",
+      "scheduled_departure": "2026-12-20T18:12:00+05:30",
+      "scheduled_arrival": "2026-12-20T19:25:00+05:30",
+      "scheduled_platform": "3",
+      "is_next_day": false
+    },
+    {
+      "run_id": "2026-12-20:WS-218",
+      "service_code": "WS-218",
+      "service_name": "Corridor Rapid 218",
+      "origin_station_id": "DEMO_JCT",
+      "destination_station_id": "DEST_SOUTH",
+      "scheduled_departure": "2026-12-20T18:18:00+05:30",
+      "scheduled_arrival": "2026-12-20T19:31:00+05:30",
+      "scheduled_platform": "3",
+      "is_next_day": false
+    },
+    {
+      "run_id": "2026-12-20:WS-242",
+      "service_code": "WS-242",
+      "service_name": "Southbound Express 242",
+      "origin_station_id": "DEMO_JCT",
+      "destination_station_id": "DEST_SOUTH",
+      "scheduled_departure": "2026-12-20T18:42:00+05:30",
+      "scheduled_arrival": "2026-12-20T19:55:00+05:30",
+      "scheduled_platform": "3",
+      "is_next_day": false
+    }
+  ]
+}

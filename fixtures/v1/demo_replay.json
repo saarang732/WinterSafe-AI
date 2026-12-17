@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "replay_id": "demo-fog-replay-v1",
+  "corridor_id": "demo-fog-corridor-v1",
+  "is_synthetic": true,
+  "disclosure": "Deterministic synthetic disruption replay for Dec 20, 2026 IST.",
+  "trip_input": {
+    "corridor_id": "demo-fog-corridor-v1",
+    "inbound_run_id": "2026-12-20:WS-101",
+    "onward_run_id": "2026-12-20:WS-212",
+    "interchange_station_id": "DEMO_JCT",
+    "destination_station_id": "DEST_SOUTH",
+    "transfer_preference": "standard",
+    "mode": "replay"
+  },
+  "observations": [
+    {
+      "observation_id": "obs_demo_01",
+      "run_id": "2026-12-20:WS-101",
+      "stop_id": "DEMO_JCT",
+      "observed_at": "2026-12-20T17:35:00+05:30",
+      "source": "synthetic_replay",
+      "timing_bounds": {
+        "earliest": "2026-12-20T17:48:00+05:30",
+        "latest": "2026-12-20T17:52:00+05:30"
+      },
+      "platform": "2",
+      "train_state": "estimated"
+    },
+    {
+      "observation_id": "obs_demo_02",
+      "run_id": "2026-12-20:WS-101",
+      "stop_id": "DEMO_JCT",
+      "observed_at": "2026-12-20T17:49:00+05:30",
+      "source": "synthetic_replay",
+      "timing_bounds": {
+        "earliest": "2026-12-20T17:56:00+05:30",
+        "latest": "2026-12-20T18:02:00+05:30"
+      },
+      "platform": "8",
+      "train_state": "estimated"
+    }
+  ],
+  "checkpoints": [
+    {
+      "step_index": 0,
+      "step_id": "frame_1_fresh_on_track",
+      "label": "17:35 · Fresh update",
+      "evaluated_at": "2026-12-20T17:35:00+05:30",
+      "active_observation_ids": ["obs_demo_01"],
+      "cadence_note": "Initial fresh observation on Platform 2."
+    },
+    {
+      "step_index": 1,
+      "step_id": "frame_2a_stale_check_1",
+      "label": "17:46 · No new observation (check 1)",
+      "evaluated_at": "2026-12-20T17:46:00+05:30",
+      "active_observation_ids": ["obs_demo_01"],
+      "cadence_note": "Observation is 11 min old (>10m). Late ETA widens +8m to 18:00. First risk check inside final 30m before 17:56 cut-off; no push alert yet."
+    },
+    {
+      "step_index": 2,
+      "step_id": "frame_2b_stale_check_2_headsup",
+      "label": "17:47 · No new observation (check 2)",
+      "evaluated_at": "2026-12-20T17:47:00+05:30",
+      "active_observation_ids": ["obs_demo_01"],
+      "cadence_note": "Second consecutive 1-minute risk check (age 12 min). Triggers heads-up alert recommending 18:18 (2 min margin, 18:02 cut-off)."
+    },
+    {
+      "step_index": 3,
+      "step_id": "frame_3_eta_and_platform_shift",
+      "label": "17:49 · New ETA and platform",
+      "evaluated_at": "2026-12-20T17:49:00+05:30",
+      "active_observation_ids": ["obs_demo_01", "obs_demo_02"],
+      "cadence_note": "Fresh ETA (17:56-18:02) + Platform 8 crossing (18-22m). 18:18 loses 8m margin (-6m) and is withdrawn in favor of 18:42 (+18m margin, 18:20 cut-off)."
+    }
+  ]
+}

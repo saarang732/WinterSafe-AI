@@ -1,0 +1,553 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_id": "wintersafe-fog-benchmark-v1",
+  "is_synthetic": true,
+  "disclosure": "14 independently labeled synthetic replay cases evaluating WinterSafe (interval ETA + staleness widening + platform-specific transfer band) against a point-ETA baseline (midpoint ETA + fixed 10-min transfer).",
+  "baseline_assumption": {
+    "name": "point_eta_fixed_10m",
+    "eta_rule": "Midpoint of latest inbound timing_bounds (no staleness widening)",
+    "transfer_minutes": 10,
+    "alert_rule": "Warn when midpoint_eta + 10m > earliest_onward_departure"
+  },
+  "extended_corridor_onward_services": [
+    {
+      "run_id": "2026-12-20:WS-212",
+      "service_code": "WS-212",
+      "scheduled_departure": "2026-12-20T18:12:00+05:30",
+      "scheduled_arrival": "2026-12-20T19:25:00+05:30",
+      "scheduled_platform": "3",
+      "is_next_day": false
+    },
+    {
+      "run_id": "2026-12-20:WS-218",
+      "service_code": "WS-218",
+      "scheduled_departure": "2026-12-20T18:18:00+05:30",
+      "scheduled_arrival": "2026-12-20T19:31:00+05:30",
+      "scheduled_platform": "3",
+      "is_next_day": false
+    },
+    {
+      "run_id": "2026-12-20:WS-242",
+      "service_code": "WS-242",
+      "scheduled_departure": "2026-12-20T18:42:00+05:30",
+      "scheduled_arrival": "2026-12-20T19:55:00+05:30",
+      "scheduled_platform": "3",
+      "is_next_day": false
+    },
+    {
+      "run_id": "2026-12-20:WS-260",
+      "service_code": "WS-260",
+      "scheduled_departure": "2026-12-20T19:10:00+05:30",
+      "scheduled_arrival": "2026-12-20T20:20:00+05:30",
+      "scheduled_platform": "3",
+      "is_next_day": false
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "bm_01_demo_canonical_shift",
+      "scenario_name": "Canonical Demo: Fog silence + P8 platform shift",
+      "transfer_preference": "standard",
+      "cadence_times": [
+        "2026-12-20T17:35:00+05:30",
+        "2026-12-20T17:46:00+05:30",
+        "2026-12-20T17:47:00+05:30",
+        "2026-12-20T17:49:00+05:30"
+      ],
+      "observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:48:00+05:30", "latest": "2026-12-20T17:52:00+05:30" },
+          "platform": "2",
+          "train_state": "estimated"
+        },
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:49:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:56:00+05:30", "latest": "2026-12-20T18:02:00+05:30" },
+          "platform": "8",
+          "train_state": "estimated"
+        }
+      ],
+      "scripted_actuals": {
+        "actual_inbound_arrival": "2026-12-20T18:00:00+05:30",
+        "actual_inbound_platform": "8",
+        "actual_walk_and_board_minutes": 20,
+        "actual_onward_departures": {
+          "2026-12-20:WS-212": "2026-12-20T18:12:00+05:30",
+          "2026-12-20:WS-218": "2026-12-20T18:18:00+05:30",
+          "2026-12-20:WS-242": "2026-12-20T18:42:00+05:30",
+          "2026-12-20:WS-260": "2026-12-20T19:10:00+05:30"
+        }
+      }
+    },
+    {
+      "case_id": "bm_02_clear_on_track_same_platform",
+      "scenario_name": "Same-platform smooth transfer (no false alarm)",
+      "transfer_preference": "standard",
+      "cadence_times": [
+        "2026-12-20T17:35:00+05:30",
+        "2026-12-20T17:40:00+05:30",
+        "2026-12-20T17:44:00+05:30"
+      ],
+      "observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:54:00+05:30", "latest": "2026-12-20T17:58:00+05:30" },
+          "platform": "3",
+          "train_state": "estimated"
+        },
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:44:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:55:00+05:30", "latest": "2026-12-20T17:58:00+05:30" },
+          "platform": "3",
+          "train_state": "estimated"
+        }
+      ],
+      "scripted_actuals": {
+        "actual_inbound_arrival": "2026-12-20T17:57:00+05:30",
+        "actual_inbound_platform": "3",
+        "actual_walk_and_board_minutes": 8,
+        "actual_onward_departures": {
+          "2026-12-20:WS-212": "2026-12-20T18:12:00+05:30",
+          "2026-12-20:WS-218": "2026-12-20T18:18:00+05:30",
+          "2026-12-20:WS-242": "2026-12-20T18:42:00+05:30",
+          "2026-12-20:WS-260": "2026-12-20T19:10:00+05:30"
+        }
+      }
+    },
+    {
+      "case_id": "bm_03_long_crossing_traps_baseline",
+      "scenario_name": "P8->P3 crossing makes 18:12 impossible despite optimistic 17:56 midpoint",
+      "transfer_preference": "standard",
+      "cadence_times": [
+        "2026-12-20T17:38:00+05:30",
+        "2026-12-20T17:42:00+05:30"
+      ],
+      "observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:38:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:54:00+05:30", "latest": "2026-12-20T17:58:00+05:30" },
+          "platform": "8",
+          "train_state": "estimated"
+        }
+      ],
+      "scripted_actuals": {
+        "actual_inbound_arrival": "2026-12-20T17:56:00+05:30",
+        "actual_inbound_platform": "8",
+        "actual_walk_and_board_minutes": 20,
+        "actual_onward_departures": {
+          "2026-12-20:WS-212": "2026-12-20T18:12:00+05:30",
+          "2026-12-20:WS-218": "2026-12-20T18:18:00+05:30",
+          "2026-12-20:WS-242": "2026-12-20T18:42:00+05:30",
+          "2026-12-20:WS-260": "2026-12-20T19:10:00+05:30"
+        }
+      }
+    },
+    {
+      "case_id": "bm_04_extra_time_walker_miss",
+      "scenario_name": "Extra-time rider misses 18:12 and 18:18; baseline misses both",
+      "transfer_preference": "extra_time",
+      "cadence_times": [
+        "2026-12-20T17:36:00+05:30",
+        "2026-12-20T17:40:00+05:30"
+      ],
+      "observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:36:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:53:00+05:30", "latest": "2026-12-20T17:59:00+05:30" },
+          "platform": "2",
+          "train_state": "estimated"
+        }
+      ],
+      "scripted_actuals": {
+        "actual_inbound_arrival": "2026-12-20T17:59:00+05:30",
+        "actual_inbound_platform": "2",
+        "actual_walk_and_board_minutes": 20,
+        "actual_onward_departures": {
+          "2026-12-20:WS-212": "2026-12-20T18:12:00+05:30",
+          "2026-12-20:WS-218": "2026-12-20T18:18:00+05:30",
+          "2026-12-20:WS-242": "2026-12-20T18:42:00+05:30",
+          "2026-12-20:WS-260": "2026-12-20T19:10:00+05:30"
+        }
+      }
+    },
+    {
+      "case_id": "bm_05_stale_blackout_hides_delay",
+      "scenario_name": "Telemetry goes silent for 18 min before actual 18:05 arrival",
+      "transfer_preference": "standard",
+      "cadence_times": [
+        "2026-12-20T17:30:00+05:30",
+        "2026-12-20T17:45:00+05:30",
+        "2026-12-20T17:46:00+05:30"
+      ],
+      "observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:28:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:50:00+05:30", "latest": "2026-12-20T17:55:00+05:30" },
+          "platform": "2",
+          "train_state": "estimated"
+        }
+      ],
+      "scripted_actuals": {
+        "actual_inbound_arrival": "2026-12-20T18:05:00+05:30",
+        "actual_inbound_platform": "2",
+        "actual_walk_and_board_minutes": 14,
+        "actual_onward_departures": {
+          "2026-12-20:WS-212": "2026-12-20T18:12:00+05:30",
+          "2026-12-20:WS-218": "2026-12-20T18:18:00+05:30",
+          "2026-12-20:WS-242": "2026-12-20T18:42:00+05:30",
+          "2026-12-20:WS-260": "2026-12-20T19:10:00+05:30"
+        }
+      }
+    },
+    {
+      "case_id": "bm_06_conservative_tradeoff_fast_walker",
+      "scenario_name": "Trade-off: Fast walker catches 18:18, WinterSafe conservatively picks 18:42",
+      "transfer_preference": "standard",
+      "cadence_times": [
+        "2026-12-20T17:45:00+05:30",
+        "2026-12-20T17:48:00+05:30"
+      ],
+      "observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:45:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:58:00+05:30", "latest": "2026-12-20T18:02:00+05:30" },
+          "platform": "8",
+          "train_state": "estimated"
+        }
+      ],
+      "scripted_actuals": {
+        "actual_inbound_arrival": "2026-12-20T17:59:00+05:30",
+        "actual_inbound_platform": "8",
+        "actual_walk_and_board_minutes": 17,
+        "actual_onward_departures": {
+          "2026-12-20:WS-212": "2026-12-20T18:12:00+05:30",
+          "2026-12-20:WS-218": "2026-12-20T18:18:00+05:30",
+          "2026-12-20:WS-242": "2026-12-20T18:42:00+05:30",
+          "2026-12-20:WS-260": "2026-12-20T19:10:00+05:30"
+        }
+      }
+    },
+    {
+      "case_id": "bm_07_stale_false_alarm_still_catches",
+      "scenario_name": "Trade-off: Stale 13m pause triggers heads-up, then train arrives on time",
+      "transfer_preference": "standard",
+      "cadence_times": [
+        "2026-12-20T17:34:00+05:30",
+        "2026-12-20T17:46:00+05:30",
+        "2026-12-20T17:47:00+05:30"
+      ],
+      "observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:34:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:47:00+05:30", "latest": "2026-12-20T17:51:00+05:30" },
+          "platform": "2",
+          "train_state": "estimated"
+        }
+      ],
+      "scripted_actuals": {
+        "actual_inbound_arrival": "2026-12-20T17:49:00+05:30",
+        "actual_inbound_platform": "2",
+        "actual_walk_and_board_minutes": 14,
+        "actual_onward_departures": {
+          "2026-12-20:WS-212": "2026-12-20T18:12:00+05:30",
+          "2026-12-20:WS-218": "2026-12-20T18:18:00+05:30",
+          "2026-12-20:WS-242": "2026-12-20T18:42:00+05:30",
+          "2026-12-20:WS-260": "2026-12-20T19:10:00+05:30"
+        }
+      }
+    },
+    {
+      "case_id": "bm_08_original_cancelled",
+      "scenario_name": "Original WS-212 cancelled; backup WS-218 caught cleanly",
+      "transfer_preference": "standard",
+      "cadence_times": [
+        "2026-12-20T17:35:00+05:30",
+        "2026-12-20T17:36:00+05:30"
+      ],
+      "observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:48:00+05:30", "latest": "2026-12-20T17:52:00+05:30" },
+          "platform": "2",
+          "train_state": "estimated"
+        },
+        {
+          "run_id": "2026-12-20:WS-212",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:36:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": null,
+          "platform": "3",
+          "train_state": "cancelled"
+        }
+      ],
+      "scripted_actuals": {
+        "actual_inbound_arrival": "2026-12-20T17:50:00+05:30",
+        "actual_inbound_platform": "2",
+        "actual_walk_and_board_minutes": 14,
+        "actual_onward_departures": {
+          "2026-12-20:WS-212": "cancelled",
+          "2026-12-20:WS-218": "2026-12-20T18:18:00+05:30",
+          "2026-12-20:WS-242": "2026-12-20T18:42:00+05:30",
+          "2026-12-20:WS-260": "2026-12-20T19:10:00+05:30"
+        }
+      }
+    },
+    {
+      "case_id": "bm_09_onward_delay_saves_connection",
+      "scenario_name": "Inbound delayed, but WS-212 also delayed 10m restoring transfer",
+      "transfer_preference": "standard",
+      "cadence_times": [
+        "2026-12-20T17:44:00+05:30",
+        "2026-12-20T17:45:00+05:30"
+      ],
+      "observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:44:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:58:00+05:30", "latest": "2026-12-20T18:02:00+05:30" },
+          "platform": "2",
+          "train_state": "estimated"
+        },
+        {
+          "run_id": "2026-12-20:WS-212",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:44:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T18:22:00+05:30", "latest": "2026-12-20T18:25:00+05:30" },
+          "platform": "3",
+          "train_state": "estimated"
+        }
+      ],
+      "scripted_actuals": {
+        "actual_inbound_arrival": "2026-12-20T18:00:00+05:30",
+        "actual_inbound_platform": "2",
+        "actual_walk_and_board_minutes": 15,
+        "actual_onward_departures": {
+          "2026-12-20:WS-212": "2026-12-20T18:22:00+05:30",
+          "2026-12-20:WS-218": "2026-12-20T18:18:00+05:30",
+          "2026-12-20:WS-242": "2026-12-20T18:42:00+05:30",
+          "2026-12-20:WS-260": "2026-12-20T19:10:00+05:30"
+        }
+      }
+    },
+    {
+      "case_id": "bm_10_unknown_platform_long_walk",
+      "scenario_name": "Platform unassigned in fog; actual arrival lands at far Platform 8",
+      "transfer_preference": "standard",
+      "cadence_times": [
+        "2026-12-20T17:38:00+05:30",
+        "2026-12-20T17:39:00+05:30"
+      ],
+      "observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:38:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:50:00+05:30", "latest": "2026-12-20T17:55:00+05:30" },
+          "platform": null,
+          "train_state": "estimated"
+        }
+      ],
+      "scripted_actuals": {
+        "actual_inbound_arrival": "2026-12-20T17:54:00+05:30",
+        "actual_inbound_platform": "8",
+        "actual_walk_and_board_minutes": 21,
+        "actual_onward_departures": {
+          "2026-12-20:WS-212": "2026-12-20T18:12:00+05:30",
+          "2026-12-20:WS-218": "2026-12-20T18:18:00+05:30",
+          "2026-12-20:WS-242": "2026-12-20T18:42:00+05:30",
+          "2026-12-20:WS-260": "2026-12-20T19:10:00+05:30"
+        }
+      }
+    },
+    {
+      "case_id": "bm_11_severe_fog_backup_cascade",
+      "scenario_name": "Heavy fog pushes ETA to 18:22–18:28, forcing jump to WS-260 (19:10)",
+      "transfer_preference": "standard",
+      "cadence_times": [
+        "2026-12-20T17:40:00+05:30",
+        "2026-12-20T17:52:00+05:30"
+      ],
+      "observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:40:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T18:05:00+05:30", "latest": "2026-12-20T18:10:00+05:30" },
+          "platform": "8",
+          "train_state": "estimated"
+        },
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:52:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T18:22:00+05:30", "latest": "2026-12-20T18:28:00+05:30" },
+          "platform": "8",
+          "train_state": "estimated"
+        }
+      ],
+      "scripted_actuals": {
+        "actual_inbound_arrival": "2026-12-20T18:25:00+05:30",
+        "actual_inbound_platform": "8",
+        "actual_walk_and_board_minutes": 20,
+        "actual_onward_departures": {
+          "2026-12-20:WS-212": "2026-12-20T18:12:00+05:30",
+          "2026-12-20:WS-218": "2026-12-20T18:18:00+05:30",
+          "2026-12-20:WS-242": "2026-12-20T18:42:00+05:30",
+          "2026-12-20:WS-260": "2026-12-20T19:10:00+05:30"
+        }
+      }
+    },
+    {
+      "case_id": "bm_12_recovery_after_temporary_risk",
+      "scenario_name": "Temporary fog slowdown recovers on fresh update; original WS-212 caught",
+      "transfer_preference": "standard",
+      "cadence_times": [
+        "2026-12-20T17:34:00+05:30",
+        "2026-12-20T17:45:00+05:30",
+        "2026-12-20T17:46:00+05:30",
+        "2026-12-20T17:48:00+05:30",
+        "2026-12-20T17:49:00+05:30"
+      ],
+      "observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:34:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:48:00+05:30", "latest": "2026-12-20T17:52:00+05:30" },
+          "platform": "2",
+          "train_state": "estimated"
+        },
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:48:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:46:00+05:30", "latest": "2026-12-20T17:49:00+05:30" },
+          "platform": "2",
+          "train_state": "estimated"
+        }
+      ],
+      "scripted_actuals": {
+        "actual_inbound_arrival": "2026-12-20T17:48:00+05:30",
+        "actual_inbound_platform": "2",
+        "actual_walk_and_board_minutes": 14,
+        "actual_onward_departures": {
+          "2026-12-20:WS-212": "2026-12-20T18:12:00+05:30",
+          "2026-12-20:WS-218": "2026-12-20T18:18:00+05:30",
+          "2026-12-20:WS-242": "2026-12-20T18:42:00+05:30",
+          "2026-12-20:WS-260": "2026-12-20T19:10:00+05:30"
+        }
+      }
+    },
+    {
+      "case_id": "bm_13_backup_ws218_cancelled_too",
+      "scenario_name": "Original WS-212 missed and WS-218 cancelled; WS-242 recommended",
+      "transfer_preference": "standard",
+      "cadence_times": [
+        "2026-12-20T17:42:00+05:30",
+        "2026-12-20T17:43:00+05:30"
+      ],
+      "observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:42:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:58:00+05:30", "latest": "2026-12-20T18:02:00+05:30" },
+          "platform": "2",
+          "train_state": "estimated"
+        },
+        {
+          "run_id": "2026-12-20:WS-218",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:42:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": null,
+          "platform": "3",
+          "train_state": "cancelled"
+        }
+      ],
+      "scripted_actuals": {
+        "actual_inbound_arrival": "2026-12-20T18:01:00+05:30",
+        "actual_inbound_platform": "2",
+        "actual_walk_and_board_minutes": 15,
+        "actual_onward_departures": {
+          "2026-12-20:WS-212": "2026-12-20T18:12:00+05:30",
+          "2026-12-20:WS-218": "cancelled",
+          "2026-12-20:WS-242": "2026-12-20T18:42:00+05:30",
+          "2026-12-20:WS-260": "2026-12-20T19:10:00+05:30"
+        }
+      }
+    },
+    {
+      "case_id": "bm_14_narrow_miss_on_wide_uncertainty",
+      "scenario_name": "Wide fog spread (17:52–18:01) makes baseline falsely think 18:12 is safe",
+      "transfer_preference": "standard",
+      "cadence_times": [
+        "2026-12-20T17:38:00+05:30",
+        "2026-12-20T17:39:00+05:30"
+      ],
+      "observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:38:00+05:30",
+          "source": "synthetic_replay",
+          "timing_bounds": { "earliest": "2026-12-20T17:52:00+05:30", "latest": "2026-12-20T18:01:00+05:30" },
+          "platform": "2",
+          "train_state": "estimated"
+        }
+      ],
+      "scripted_actuals": {
+        "actual_inbound_arrival": "2026-12-20T18:00:00+05:30",
+        "actual_inbound_platform": "2",
+        "actual_walk_and_board_minutes": 15,
+        "actual_onward_departures": {
+          "2026-12-20:WS-212": "2026-12-20T18:12:00+05:30",
+          "2026-12-20:WS-218": "2026-12-20T18:18:00+05:30",
+          "2026-12-20:WS-242": "2026-12-20T18:42:00+05:30",
+          "2026-12-20:WS-260": "2026-12-20T19:10:00+05:30"
+        }
+      }
+    }
+  ]
+}

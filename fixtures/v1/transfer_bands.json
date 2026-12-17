@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "corridor_id": "demo-fog-corridor-v1",
+  "is_synthetic": true,
+  "notes": "All transfer bands already include platform walk and boarding allowance. Add extra_time_addition_minutes at both ends when transfer_preference is 'extra_time'.",
+  "bands_minutes": {
+    "same_platform": {
+      "min": 6,
+      "max": 9,
+      "description": "Same platform transfer including boarding allowance"
+    },
+    "nearby_known": {
+      "min": 12,
+      "max": 16,
+      "description": "Known nearby platform pair (e.g., island/adjacent overbridge) including boarding allowance"
+    },
+    "long_crossing": {
+      "min": 18,
+      "max": 22,
+      "description": "Longer known station crossing including boarding allowance"
+    },
+    "unknown_platform": {
+      "min": 16,
+      "max": 24,
+      "description": "Conservative fallback when either inbound or onward platform is unknown"
+    }
+  },
+  "extra_time_addition_minutes": 5,
+  "station_platform_pairs": {
+    "DEMO_JCT": {
+      "2->3": "nearby_known",
+      "3->2": "nearby_known",
+      "8->3": "long_crossing",
+      "3->8": "long_crossing",
+      "2->8": "long_crossing",
+      "8->2": "long_crossing"
+    }
+  },
+  "freshness_policy": {
+    "fresh_max_age_minutes": 10,
+    "stale_max_age_minutes": 25,
+    "stale_late_widening_minutes": 8
+  },
+  "alert_policy": {
+    "risk_window_before_cutoff_minutes": 30,
+    "consecutive_risk_checks_for_headsup": 2,
+    "consecutive_ontrack_checks_to_reset": 2
+  }
+}

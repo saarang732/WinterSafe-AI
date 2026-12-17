@@ -1,0 +1,453 @@
+{
+  "schema_version": "1.0.0",
+  "replay_id": "demo-fog-replay-v1",
+  "corridor_id": "demo-fog-corridor-v1",
+  "is_synthetic": true,
+  "checkpoints": [
+    {
+      "step_index": 0,
+      "step_id": "frame_1_fresh_on_track",
+      "evaluated_at": "2026-12-20T17:35:00+05:30",
+      "decision": {
+        "evaluated_at": "2026-12-20T17:35:00+05:30",
+        "status": "on_track",
+        "status_label": "On track",
+        "next_action": "Keep monitoring the original train.",
+        "headline": "Arrive by 17:56 for 18:12 (4 min margin).",
+        "reason": "Fresh ETA (17:48–17:52) on Platform 2 gives a ready window of 18:00–18:08, clearing the 18:12 departure with 4 min of conservative margin.",
+        "freshness": {
+          "state": "fresh",
+          "age_minutes": 0,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 0,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 12,
+          "max_minutes": 16,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:00:00+05:30",
+          "latest": "2026-12-20T18:08:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:12:00+05:30",
+            "latest": "2026-12-20T18:12:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+          "margin_minutes": 4,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "arrival_at_destination_scheduled": "2026-12-20T19:31:00+05:30",
+          "platform": "3",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 12,
+            "max_minutes": 16,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T18:02:00+05:30",
+          "margin_minutes": 10,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Plan B standby: clears 18:00–18:08 ready window with 10 min margin and 18:02 arrival cut-off."
+        },
+        "withdrawn_candidate": null,
+        "no_backup_message": null,
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 17,
+          "transfer_band_max_minutes": 21,
+          "original_arrival_cutoff": "2026-12-20T17:51:00+05:30",
+          "original_margin_minutes": -1,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 5
+        },
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 1,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "step_index": 1,
+      "step_id": "frame_2a_stale_check_1",
+      "evaluated_at": "2026-12-20T17:46:00+05:30",
+      "decision": {
+        "evaluated_at": "2026-12-20T17:46:00+05:30",
+        "status": "at_risk",
+        "status_label": "At risk",
+        "next_action": "Prepare for the suggested backup and check station information.",
+        "headline": "Update overdue (11 min) — latest ready time is 4 min after 18:12; prepare for 18:18.",
+        "reason": "No new update for 11 min widened the late ETA by 8 min to 18:00. Ready window (18:00–18:16) overlaps 18:12 by 4 min. Backup 18:18 clears with 2 min margin (arrive by 18:02).",
+        "freshness": {
+          "state": "stale",
+          "age_minutes": 11,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 8,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T18:00:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 12,
+          "max_minutes": 16,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:00:00+05:30",
+          "latest": "2026-12-20T18:16:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:12:00+05:30",
+            "latest": "2026-12-20T18:12:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+          "margin_minutes": -4,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "arrival_at_destination_scheduled": "2026-12-20T19:31:00+05:30",
+          "platform": "3",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 12,
+            "max_minutes": 16,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T18:02:00+05:30",
+          "margin_minutes": 2,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining departure clearing ready window (18:00–18:16) with 2 min conservative margin and 18:02 arrival cut-off."
+        },
+        "withdrawn_candidate": null,
+        "no_backup_message": null,
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 17,
+          "transfer_band_max_minutes": 21,
+          "original_arrival_cutoff": "2026-12-20T17:51:00+05:30",
+          "original_margin_minutes": -9,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 21
+        },
+        "alert_episode": {
+          "episode_id": "ep_1",
+          "state": "watching",
+          "consecutive_risk_checks": 1,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "step_index": 2,
+      "step_id": "frame_2b_stale_check_2_headsup",
+      "evaluated_at": "2026-12-20T17:47:00+05:30",
+      "decision": {
+        "evaluated_at": "2026-12-20T17:47:00+05:30",
+        "status": "at_risk",
+        "status_label": "At risk",
+        "next_action": "Prepare for the suggested backup and check station information.",
+        "headline": "Update overdue (12 min) — latest ready time is 4 min after 18:12; prepare for 18:18.",
+        "reason": "Update overdue for 12 min across two consecutive checks. Ready window (18:00–18:16) puts latest readiness 4 min past 18:12. Prepare for 18:18 (2 min margin, 18:02 arrival cut-off).",
+        "freshness": {
+          "state": "stale",
+          "age_minutes": 12,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 8,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T18:00:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 12,
+          "max_minutes": 16,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:00:00+05:30",
+          "latest": "2026-12-20T18:16:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:12:00+05:30",
+            "latest": "2026-12-20T18:12:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+          "margin_minutes": -4,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "arrival_at_destination_scheduled": "2026-12-20T19:31:00+05:30",
+          "platform": "3",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 12,
+            "max_minutes": 16,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T18:02:00+05:30",
+          "margin_minutes": 2,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining departure clearing ready window (18:00–18:16) with 2 min conservative margin and 18:02 arrival cut-off."
+        },
+        "withdrawn_candidate": null,
+        "no_backup_message": null,
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 17,
+          "transfer_band_max_minutes": 21,
+          "original_arrival_cutoff": "2026-12-20T17:51:00+05:30",
+          "original_margin_minutes": -9,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 21
+        },
+        "alert_episode": {
+          "episode_id": "ep_1",
+          "state": "alerted",
+          "consecutive_risk_checks": 2,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": "2026-12-20:WS-218"
+        },
+        "latest_alert": {
+          "alert_id": "alrt_trip_demo_20261220_01_001",
+          "event_id": "eb_20261220T174700_0001",
+          "episode_id": "ep_1",
+          "trigger_type": "risk_headsup_overdue",
+          "title": "Update overdue — 18:12 at risk, prepare for 18:18",
+          "message": "No new update for 12 min. Latest ready time (18:16) is 4 min after 18:12. Prepare for 18:18 (Platform 3), which still has 2 min of margin and an 18:02 arrival cut-off.",
+          "created_at": "2026-12-20T17:47:00+05:30",
+          "delivery_state": "in_app_only"
+        }
+      }
+    },
+    {
+      "step_index": 3,
+      "step_id": "frame_3_eta_and_platform_shift",
+      "evaluated_at": "2026-12-20T17:49:00+05:30",
+      "decision": {
+        "evaluated_at": "2026-12-20T17:49:00+05:30",
+        "status": "likely_miss",
+        "status_label": "Likely miss",
+        "next_action": "Review the replacement.",
+        "headline": "Likely miss for 18:12 — switch to 18:42 (arrive by 18:20).",
+        "reason": "Even the earliest ready time (18:14) is 2 min after 18:12. Backup changed from 18:18 to 18:42. The latest ETA moved 2 min later and the platform change added 6 min to the longest estimated transfer.",
+        "freshness": {
+          "state": "fresh",
+          "age_minutes": 0,
+          "observed_at": "2026-12-20T17:49:00+05:30",
+          "widening_applied_minutes": 0,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "8",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:56:00+05:30",
+            "latest": "2026-12-20T18:02:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:56:00+05:30",
+            "latest": "2026-12-20T18:02:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "long_crossing",
+          "inbound_platform": "8",
+          "onward_platform": "3",
+          "min_minutes": 18,
+          "max_minutes": 22,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:14:00+05:30",
+          "latest": "2026-12-20T18:24:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:12:00+05:30",
+            "latest": "2026-12-20T18:12:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:50:00+05:30",
+          "margin_minutes": -12,
+          "earliest_shortfall_minutes": 2
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "arrival_at_destination_scheduled": "2026-12-20T19:55:00+05:30",
+          "platform": "3",
+          "transfer_band": {
+            "category": "long_crossing",
+            "inbound_platform": "8",
+            "onward_platform": "3",
+            "min_minutes": 18,
+            "max_minutes": 22,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T18:20:00+05:30",
+          "margin_minutes": 18,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining departure clearing ready window (18:14–18:24) with 18 min conservative margin and 18:20 arrival cut-off."
+        },
+        "withdrawn_candidate": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "previous_margin_minutes": 2,
+          "new_margin_minutes": -6,
+          "reason": "Backup changed from 18:18 to 18:42. The latest ETA moved 2 min later and the platform change added 6 min to the longest estimated transfer."
+        },
+        "no_backup_message": null,
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 23,
+          "transfer_band_max_minutes": 27,
+          "original_arrival_cutoff": "2026-12-20T17:45:00+05:30",
+          "original_margin_minutes": -17,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 13
+        },
+        "alert_episode": {
+          "episode_id": "ep_1",
+          "state": "alerted",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": "2026-12-20:WS-242"
+        },
+        "latest_alert": {
+          "alert_id": "alrt_trip_demo_20261220_01_002",
+          "event_id": "eb_20261220T174900_0001",
+          "episode_id": "ep_1",
+          "trigger_type": "escalation_and_backup_changed",
+          "title": "Likely miss for 18:12 — switch to 18:42",
+          "message": "Even the earliest ready time (18:14) is 2 min after 18:12. Backup changed from 18:18 to 18:42. The latest ETA moved 2 min later and the platform change added 6 min to the longest estimated transfer.",
+          "created_at": "2026-12-20T17:49:00+05:30",
+          "delivery_state": "in_app_only"
+        }
+      }
+    }
+  ]
+}

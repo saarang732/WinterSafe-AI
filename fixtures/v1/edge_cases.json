@@ -1,0 +1,530 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Complete Section 7 fixture test checklist for the WinterSafe decision engine.",
+  "is_synthetic": true,
+  "cases": [
+    {
+      "case_id": "ec_01_fresh_catchable",
+      "checklist_item": "Fresh catchable connection",
+      "evaluated_at": "2026-12-20T17:38:00+05:30",
+      "transfer_preference": "standard",
+      "inbound_observation": {
+        "run_id": "2026-12-20:WS-101",
+        "stop_id": "DEMO_JCT",
+        "observed_at": "2026-12-20T17:34:00+05:30",
+        "source": "synthetic_replay",
+        "timing_bounds": {
+          "earliest": "2026-12-20T17:48:00+05:30",
+          "latest": "2026-12-20T17:52:00+05:30"
+        },
+        "platform": "2",
+        "train_state": "estimated"
+      },
+      "onward_observations": [],
+      "expected": {
+        "freshness_state": "fresh",
+        "age_minutes": 4,
+        "widening_applied_minutes": 0,
+        "transfer_band_min": 12,
+        "transfer_band_max": 16,
+        "ready_earliest": "2026-12-20T18:00:00+05:30",
+        "ready_latest": "2026-12-20T18:08:00+05:30",
+        "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+        "margin_minutes": 4,
+        "status": "on_track",
+        "recommended_run_id": "2026-12-20:WS-218",
+        "recommended_margin_minutes": 10
+      }
+    },
+    {
+      "case_id": "ec_02_exact_cutoff_equality",
+      "checklist_item": "Exact equality at the arrival cut-off",
+      "evaluated_at": "2026-12-20T17:40:00+05:30",
+      "transfer_preference": "standard",
+      "inbound_observation": {
+        "run_id": "2026-12-20:WS-101",
+        "stop_id": "DEMO_JCT",
+        "observed_at": "2026-12-20T17:35:00+05:30",
+        "source": "manual_rider",
+        "timing_bounds": {
+          "earliest": "2026-12-20T17:52:00+05:30",
+          "latest": "2026-12-20T17:56:00+05:30"
+        },
+        "platform": "2",
+        "train_state": "estimated"
+      },
+      "onward_observations": [],
+      "expected": {
+        "freshness_state": "fresh",
+        "age_minutes": 5,
+        "widening_applied_minutes": 0,
+        "transfer_band_min": 12,
+        "transfer_band_max": 16,
+        "ready_earliest": "2026-12-20T18:04:00+05:30",
+        "ready_latest": "2026-12-20T18:12:00+05:30",
+        "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+        "margin_minutes": 0,
+        "status": "on_track",
+        "recommended_run_id": "2026-12-20:WS-218",
+        "recommended_margin_minutes": 6
+      }
+    },
+    {
+      "case_id": "ec_03_stale_risk_boundary_10m_vs_11m",
+      "checklist_item": "Stale risk (11-25 min old widens late edge +8m; 10m is still fresh)",
+      "evaluated_at": "2026-12-20T17:46:00+05:30",
+      "transfer_preference": "standard",
+      "inbound_observation": {
+        "run_id": "2026-12-20:WS-101",
+        "stop_id": "DEMO_JCT",
+        "observed_at": "2026-12-20T17:35:00+05:30",
+        "source": "synthetic_replay",
+        "timing_bounds": {
+          "earliest": "2026-12-20T17:48:00+05:30",
+          "latest": "2026-12-20T17:52:00+05:30"
+        },
+        "platform": "2",
+        "train_state": "estimated"
+      },
+      "onward_observations": [],
+      "expected": {
+        "freshness_state": "stale",
+        "age_minutes": 11,
+        "widening_applied_minutes": 8,
+        "transfer_band_min": 12,
+        "transfer_band_max": 16,
+        "ready_earliest": "2026-12-20T18:00:00+05:30",
+        "ready_latest": "2026-12-20T18:16:00+05:30",
+        "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+        "margin_minutes": -4,
+        "status": "at_risk",
+        "recommended_run_id": "2026-12-20:WS-218",
+        "recommended_margin_minutes": 2
+      }
+    },
+    {
+      "case_id": "ec_04_stale_overdue_not_likely_miss",
+      "checklist_item": "Stale observation keeps status at_risk even when earliest ready > departure",
+      "evaluated_at": "2026-12-20T17:50:00+05:30",
+      "transfer_preference": "standard",
+      "inbound_observation": {
+        "run_id": "2026-12-20:WS-101",
+        "stop_id": "DEMO_JCT",
+        "observed_at": "2026-12-20T17:30:00+05:30",
+        "source": "manual_rider",
+        "timing_bounds": {
+          "earliest": "2026-12-20T18:01:00+05:30",
+          "latest": "2026-12-20T18:03:00+05:30"
+        },
+        "platform": "2",
+        "train_state": "estimated"
+      },
+      "onward_observations": [],
+      "expected": {
+        "freshness_state": "stale",
+        "age_minutes": 20,
+        "widening_applied_minutes": 8,
+        "transfer_band_min": 12,
+        "transfer_band_max": 16,
+        "ready_earliest": "2026-12-20T18:13:00+05:30",
+        "ready_latest": "2026-12-20T18:27:00+05:30",
+        "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+        "margin_minutes": -15,
+        "status": "at_risk",
+        "recommended_run_id": "2026-12-20:WS-242",
+        "recommended_margin_minutes": 15
+      }
+    },
+    {
+      "case_id": "ec_05_expired_observation_unavailable",
+      "checklist_item": "Expired observations (>25 min) become status_unavailable with provisional options",
+      "evaluated_at": "2026-12-20T18:01:00+05:30",
+      "transfer_preference": "standard",
+      "inbound_observation": {
+        "run_id": "2026-12-20:WS-101",
+        "stop_id": "DEMO_JCT",
+        "observed_at": "2026-12-20T17:35:00+05:30",
+        "source": "synthetic_replay",
+        "timing_bounds": {
+          "earliest": "2026-12-20T17:48:00+05:30",
+          "latest": "2026-12-20T17:52:00+05:30"
+        },
+        "platform": "2",
+        "train_state": "estimated"
+      },
+      "onward_observations": [],
+      "expected": {
+        "freshness_state": "expired",
+        "age_minutes": 26,
+        "widening_applied_minutes": 0,
+        "transfer_band_min": 12,
+        "transfer_band_max": 16,
+        "ready_earliest": null,
+        "ready_latest": null,
+        "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+        "margin_minutes": null,
+        "status": "status_unavailable",
+        "recommended_run_id": "2026-12-20:WS-218",
+        "recommended_margin_minutes": null,
+        "recommended_is_provisional": true
+      }
+    },
+    {
+      "case_id": "ec_06_extra_transfer_time",
+      "checklist_item": "Extra transfer time (+5 min at both ends) changes decision",
+      "evaluated_at": "2026-12-20T17:35:00+05:30",
+      "transfer_preference": "extra_time",
+      "inbound_observation": {
+        "run_id": "2026-12-20:WS-101",
+        "stop_id": "DEMO_JCT",
+        "observed_at": "2026-12-20T17:35:00+05:30",
+        "source": "synthetic_replay",
+        "timing_bounds": {
+          "earliest": "2026-12-20T17:48:00+05:30",
+          "latest": "2026-12-20T17:52:00+05:30"
+        },
+        "platform": "2",
+        "train_state": "estimated"
+      },
+      "onward_observations": [],
+      "expected": {
+        "freshness_state": "fresh",
+        "age_minutes": 0,
+        "widening_applied_minutes": 0,
+        "transfer_band_min": 17,
+        "transfer_band_max": 21,
+        "ready_earliest": "2026-12-20T18:05:00+05:30",
+        "ready_latest": "2026-12-20T18:13:00+05:30",
+        "arrival_cutoff": "2026-12-20T17:51:00+05:30",
+        "margin_minutes": -1,
+        "status": "at_risk",
+        "recommended_run_id": "2026-12-20:WS-218",
+        "recommended_margin_minutes": 5
+      }
+    },
+    {
+      "case_id": "ec_07_unknown_platform",
+      "checklist_item": "Unknown platform uses 16-24 min transfer band",
+      "evaluated_at": "2026-12-20T17:35:00+05:30",
+      "transfer_preference": "standard",
+      "inbound_observation": {
+        "run_id": "2026-12-20:WS-101",
+        "stop_id": "DEMO_JCT",
+        "observed_at": "2026-12-20T17:35:00+05:30",
+        "source": "manual_rider",
+        "timing_bounds": {
+          "earliest": "2026-12-20T17:46:00+05:30",
+          "latest": "2026-12-20T17:50:00+05:30"
+        },
+        "platform": null,
+        "train_state": "estimated"
+      },
+      "onward_observations": [],
+      "expected": {
+        "freshness_state": "fresh",
+        "age_minutes": 0,
+        "widening_applied_minutes": 0,
+        "transfer_band_min": 16,
+        "transfer_band_max": 24,
+        "ready_earliest": "2026-12-20T18:02:00+05:30",
+        "ready_latest": "2026-12-20T18:14:00+05:30",
+        "arrival_cutoff": "2026-12-20T17:48:00+05:30",
+        "margin_minutes": -2,
+        "status": "at_risk",
+        "recommended_run_id": "2026-12-20:WS-218",
+        "recommended_margin_minutes": 4
+      }
+    },
+    {
+      "case_id": "ec_08_onward_delay_restores_feasibility",
+      "checklist_item": "Onward delay that restores feasibility",
+      "evaluated_at": "2026-12-20T17:45:00+05:30",
+      "transfer_preference": "standard",
+      "inbound_observation": {
+        "run_id": "2026-12-20:WS-101",
+        "stop_id": "DEMO_JCT",
+        "observed_at": "2026-12-20T17:44:00+05:30",
+        "source": "manual_rider",
+        "timing_bounds": {
+          "earliest": "2026-12-20T17:56:00+05:30",
+          "latest": "2026-12-20T18:00:00+05:30"
+        },
+        "platform": "2",
+        "train_state": "estimated"
+      },
+      "onward_observations": [
+        {
+          "run_id": "2026-12-20:WS-212",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:44:00+05:30",
+          "source": "manual_rider",
+          "timing_bounds": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:22:00+05:30"
+          },
+          "platform": "3",
+          "train_state": "estimated"
+        }
+      ],
+      "expected": {
+        "freshness_state": "fresh",
+        "age_minutes": 1,
+        "widening_applied_minutes": 0,
+        "transfer_band_min": 12,
+        "transfer_band_max": 16,
+        "ready_earliest": "2026-12-20T18:08:00+05:30",
+        "ready_latest": "2026-12-20T18:16:00+05:30",
+        "arrival_cutoff": "2026-12-20T18:02:00+05:30",
+        "margin_minutes": 2,
+        "status": "on_track",
+        "departure_basis": "observed_estimate",
+        "recommended_run_id": "2026-12-20:WS-218",
+        "recommended_margin_minutes": 2
+      }
+    },
+    {
+      "case_id": "ec_09_confirmed_cancellation",
+      "checklist_item": "Confirmed cancellation triggers immediate recovery",
+      "evaluated_at": "2026-12-20T17:35:00+05:30",
+      "transfer_preference": "standard",
+      "inbound_observation": {
+        "run_id": "2026-12-20:WS-101",
+        "stop_id": "DEMO_JCT",
+        "observed_at": "2026-12-20T17:35:00+05:30",
+        "source": "synthetic_replay",
+        "timing_bounds": {
+          "earliest": "2026-12-20T17:44:00+05:30",
+          "latest": "2026-12-20T17:48:00+05:30"
+        },
+        "platform": "2",
+        "train_state": "estimated"
+      },
+      "onward_observations": [
+        {
+          "run_id": "2026-12-20:WS-212",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "source": "manual_rider",
+          "timing_bounds": null,
+          "platform": "3",
+          "train_state": "cancelled"
+        }
+      ],
+      "expected": {
+        "freshness_state": "fresh",
+        "age_minutes": 0,
+        "widening_applied_minutes": 0,
+        "transfer_band_min": 12,
+        "transfer_band_max": 16,
+        "ready_earliest": "2026-12-20T17:56:00+05:30",
+        "ready_latest": "2026-12-20T18:04:00+05:30",
+        "arrival_cutoff": null,
+        "margin_minutes": null,
+        "status": "likely_miss",
+        "original_train_state": "cancelled",
+        "recommended_run_id": "2026-12-20:WS-218",
+        "recommended_margin_minutes": 14
+      }
+    },
+    {
+      "case_id": "ec_10_departure_already_passed",
+      "checklist_item": "Departure already passed + actual arrival pinning bounds",
+      "evaluated_at": "2026-12-20T18:15:00+05:30",
+      "transfer_preference": "standard",
+      "inbound_observation": {
+        "run_id": "2026-12-20:WS-101",
+        "stop_id": "DEMO_JCT",
+        "observed_at": "2026-12-20T17:59:00+05:30",
+        "source": "manual_rider",
+        "timing_bounds": {
+          "earliest": "2026-12-20T17:59:00+05:30",
+          "latest": "2026-12-20T17:59:00+05:30"
+        },
+        "platform": "2",
+        "train_state": "arrived"
+      },
+      "onward_observations": [],
+      "expected": {
+        "freshness_state": "fresh",
+        "age_minutes": 0,
+        "widening_applied_minutes": 0,
+        "transfer_band_min": 12,
+        "transfer_band_max": 16,
+        "ready_earliest": "2026-12-20T18:11:00+05:30",
+        "ready_latest": "2026-12-20T18:15:00+05:30",
+        "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+        "margin_minutes": -3,
+        "status": "likely_miss",
+        "recommended_run_id": "2026-12-20:WS-218",
+        "recommended_margin_minutes": 3
+      }
+    },
+    {
+      "case_id": "ec_11_duplicate_or_older_observation",
+      "checklist_item": "Duplicate or older observations rejected",
+      "existing_observation": {
+        "run_id": "2026-12-20:WS-101",
+        "stop_id": "DEMO_JCT",
+        "observed_at": "2026-12-20T17:40:00+05:30"
+      },
+      "candidate_observations": [
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:40:00+05:30",
+          "expected_accepted": false,
+          "expected_http_status": 409,
+          "reason": "duplicate timestamp"
+        },
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:38:00+05:30",
+          "expected_accepted": false,
+          "expected_http_status": 409,
+          "reason": "older timestamp"
+        },
+        {
+          "run_id": "2026-12-20:WS-101",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:41:00+05:30",
+          "expected_accepted": true,
+          "expected_http_status": 200,
+          "reason": "strictly newer timestamp"
+        }
+      ]
+    },
+    {
+      "case_id": "ec_12_next_day_overnight_departure",
+      "checklist_item": "Next-day overnight departure carries explicit next-date flag",
+      "evaluated_at": "2026-12-20T23:25:00+05:30",
+      "transfer_preference": "standard",
+      "custom_onward_services": [
+        {
+          "run_id": "2026-12-20:WS-295",
+          "service_code": "WS-295",
+          "scheduled_departure": "2026-12-20T23:55:00+05:30",
+          "scheduled_arrival": "2026-12-21T01:05:00+05:30",
+          "scheduled_platform": "3",
+          "is_next_day": false
+        },
+        {
+          "run_id": "2026-12-21:WS-008",
+          "service_code": "WS-008",
+          "scheduled_departure": "2026-12-21T00:15:00+05:30",
+          "scheduled_arrival": "2026-12-21T01:25:00+05:30",
+          "scheduled_platform": "3",
+          "is_next_day": true
+        }
+      ],
+      "original_onward_run_id": "2026-12-20:WS-295",
+      "inbound_observation": {
+        "run_id": "2026-12-20:WS-199",
+        "stop_id": "DEMO_JCT",
+        "observed_at": "2026-12-20T23:22:00+05:30",
+        "source": "manual_rider",
+        "timing_bounds": {
+          "earliest": "2026-12-20T23:35:00+05:30",
+          "latest": "2026-12-20T23:42:00+05:30"
+        },
+        "platform": "2",
+        "train_state": "estimated"
+      },
+      "onward_observations": [],
+      "expected": {
+        "freshness_state": "fresh",
+        "age_minutes": 3,
+        "widening_applied_minutes": 0,
+        "transfer_band_min": 12,
+        "transfer_band_max": 16,
+        "ready_earliest": "2026-12-20T23:47:00+05:30",
+        "ready_latest": "2026-12-20T23:58:00+05:30",
+        "arrival_cutoff": "2026-12-20T23:39:00+05:30",
+        "margin_minutes": -3,
+        "status": "at_risk",
+        "recommended_run_id": "2026-12-21:WS-008",
+        "recommended_margin_minutes": 17,
+        "recommended_is_next_day": true
+      }
+    },
+    {
+      "case_id": "ec_13_no_feasible_backup",
+      "checklist_item": "No feasible backup returns explicit empty-state message",
+      "evaluated_at": "2026-12-20T18:20:00+05:30",
+      "transfer_preference": "standard",
+      "inbound_observation": {
+        "run_id": "2026-12-20:WS-101",
+        "stop_id": "DEMO_JCT",
+        "observed_at": "2026-12-20T18:18:00+05:30",
+        "source": "manual_rider",
+        "timing_bounds": {
+          "earliest": "2026-12-20T18:30:00+05:30",
+          "latest": "2026-12-20T18:35:00+05:30"
+        },
+        "platform": "8",
+        "train_state": "estimated"
+      },
+      "onward_observations": [],
+      "expected": {
+        "freshness_state": "fresh",
+        "age_minutes": 2,
+        "widening_applied_minutes": 0,
+        "transfer_band_min": 18,
+        "transfer_band_max": 22,
+        "ready_earliest": "2026-12-20T18:48:00+05:30",
+        "ready_latest": "2026-12-20T18:57:00+05:30",
+        "arrival_cutoff": "2026-12-20T17:50:00+05:30",
+        "margin_minutes": -45,
+        "status": "likely_miss",
+        "recommended_run_id": null,
+        "no_backup_message": "No suitable onward service in the available timetable."
+      }
+    },
+    {
+      "case_id": "ec_14_stale_onward_delay_never_makes_departed_viable",
+      "checklist_item": "Stale reported onward delay never makes a train past scheduled time look catchable",
+      "evaluated_at": "2026-12-20T18:19:00+05:30",
+      "transfer_preference": "standard",
+      "inbound_observation": {
+        "run_id": "2026-12-20:WS-101",
+        "stop_id": "DEMO_JCT",
+        "observed_at": "2026-12-20T18:15:00+05:30",
+        "source": "manual_rider",
+        "timing_bounds": {
+          "earliest": "2026-12-20T18:15:00+05:30",
+          "latest": "2026-12-20T18:15:00+05:30"
+        },
+        "platform": "2",
+        "train_state": "arrived"
+      },
+      "onward_observations": [
+        {
+          "run_id": "2026-12-20:WS-218",
+          "stop_id": "DEMO_JCT",
+          "observed_at": "2026-12-20T17:45:00+05:30",
+          "source": "manual_rider",
+          "timing_bounds": {
+            "earliest": "2026-12-20T18:35:00+05:30",
+            "latest": "2026-12-20T18:40:00+05:30"
+          },
+          "platform": "3",
+          "train_state": "estimated"
+        }
+      ],
+      "expected": {
+        "freshness_state": "fresh",
+        "age_minutes": 0,
+        "widening_applied_minutes": 0,
+        "transfer_band_min": 12,
+        "transfer_band_max": 16,
+        "ready_earliest": "2026-12-20T18:27:00+05:30",
+        "ready_latest": "2026-12-20T18:31:00+05:30",
+        "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+        "margin_minutes": -19,
+        "status": "likely_miss",
+        "recommended_run_id": "2026-12-20:WS-242",
+        "recommended_margin_minutes": 11
+      }
+    }
+  ]
+}
