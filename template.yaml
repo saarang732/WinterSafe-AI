@@ -1,0 +1,151 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: WinterSafe AI Fog Mode MVP
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 15
+    MemorySize: 256
+
+Parameters:
+  AmplifyOrigin:
+    Type: String
+    Default: "*"
+  TeamEmail:
+    Type: String
+    Description: Optional inbox for the SNS subscription
+    Default: ""
+
+Conditions:
+  HasTeamEmail: !Not [!Equals [!Ref TeamEmail, ""]]
+
+Resources:
+  WinterSafeHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - "*"
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: backend.app.handler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref WinterSafeTable
+          CORS_ORIGIN: "*"
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref WinterSafeTable
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WinterSafeHttpApi
+            PayloadFormatVersion: "2.0"
+            Path: /trips
+            Method: POST
+        TripGet:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WinterSafeHttpApi
+            PayloadFormatVersion: "2.0"
+            Path: /trips/{id}
+            Method: GET
+        Update:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WinterSafeHttpApi
+            PayloadFormatVersion: "2.0"
+            Path: /trips/{id}/updates
+            Method: POST
+        ReplayAdvance:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WinterSafeHttpApi
+            PayloadFormatVersion: "2.0"
+            Path: /trips/{id}/replay/advance
+            Method: POST
+
+  MonitorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: backend.monitor.handler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref WinterSafeTable
+          ALERT_TOPIC_ARN: !Ref FogAlertTopic
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref WinterSafeTable
+        - SNSPublishMessagePolicy:
+            TopicName: !GetAtt FogAlertTopic.TopicName
+      Events:
+        EveryMinuteMonitor:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: rate(1 minute)
+            FlexibleTimeWindow:
+              Mode: "OFF"
+            Description: WinterSafe Fog Mode 1-minute connection monitor
+
+  WinterSafeTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+        - AttributeName: gsi1pk
+          AttributeType: S
+        - AttributeName: gsi1sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        - IndexName: ModeIndex
+          KeySchema:
+            - AttributeName: gsi1pk
+              KeyType: HASH
+            - AttributeName: gsi1sk
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  FogAlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: wintersafe-fog-alerts
+
+  TeamEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasTeamEmail
+    Properties:
+      TopicArn: !Ref FogAlertTopic
+      Protocol: email
+      Endpoint: !Ref TeamEmail
+
+Outputs:
+  ApiBaseUrl:
+    Description: API Gateway base URL
+    Value: !Sub "https://${WinterSafeHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  TableName:
+    Value: !Ref WinterSafeTable
+  AlertTopicArn:
+    Value: !Ref FogAlertTopic

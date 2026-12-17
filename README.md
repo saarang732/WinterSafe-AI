@@ -36,9 +36,11 @@ scripts/
   validate_fixtures.py      # Zero-dependency validator, interval cross-check, and benchmark runner
   smoke_test_aws.py         # Deployed API Gateway smoke test for Dec 20 verification
 tests/
-  test_fixtures.py          # Unittest suite covering replay, edge cases, mocks, and benchmark
-backend/                    # Python decision module, API handlers, and SAM template (Saarang & Neev)
+  test_fixtures.py          # Fixture, replay, edge-case, and benchmark tests
+  test_backend.py           # API, replay, bearer-auth, and monitor unit tests
+backend/                    # API handlers, monitor Lambda, DynamoDB store, and replay adapters
 web/                        # Mobile-first React + Vite frontend (Naitik)
+template.yaml               # SAM infrastructure for API Gateway, Lambda, DynamoDB, SNS, and EventBridge
 ```
 
 ---
@@ -50,6 +52,28 @@ Requires Python 3.12+ (standard library only):
 ```bash
 python3 -m unittest discover -s tests -v
 python3 scripts/validate_fixtures.py --print-benchmark
+```
+
+## Backend Implementation Status
+
+The local Python backend implementation is complete for the frozen synthetic replay and API contract:
+
+- API Gateway HTTP handler for trip creation, retrieval, replay advance, and rider observations
+- Bearer-token authentication with the token hash stored in DynamoDB
+- DynamoDB snapshot storage with conditional monotonicity checks
+- Replay and manual-observation decision payloads
+- EventBridge 1-minute monitor for `operator_replay` trips
+- SNS claim-before-publish handling and delivery-state updates
+- CloudWatch structured JSON logging for event correlation
+- SAM template for API Gateway, Lambda, DynamoDB, SNS, EventBridge Scheduler, IAM, CORS, and outputs
+
+AWS deployment is not complete until an AWS account and SAM CLI are available and `sam build && sam deploy --guided` succeeds.
+
+Run the complete local test suite with:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m compileall -q backend scripts tests
 ```
 
 ### Synthetic Replay Benchmark Summary (14 Scripted Cases)
@@ -69,7 +93,7 @@ Trade-offs observed in the synthetic replay: WinterSafe produced 1 early heads-u
 
 - **Arnav:** Versioned timetable/replay fixtures, frozen contract, expected outcomes, edge-case & benchmark datasets, data-source decision, AWS setup notes, Dec 20 smoke test & submission coordination.
 - **Saarang:** Pure Python decision engine (`backend/`), candidate re-evaluation, explanation generation, and engine unit tests.
-- **Neev:** API Gateway + Lambda + DynamoDB + EventBridge Scheduler (`ScheduleV2`) + SNS + CloudWatch deployment.
+- **Neev:** API Gateway + Lambda + DynamoDB + EventBridge Scheduler (`ScheduleV2`) + SNS + CloudWatch implementation and deployment.
 - **Naitik:** Mobile-first React + Vite UI (`web/`) on AWS Amplify + final demo video.
 
 ## License

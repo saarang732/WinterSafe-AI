@@ -1,11 +1,17 @@
 # Dec 20 Submission Checklist & Video Shot List
 
-**Owners:** Arnav (smoke test, credits, disclosures, submission coordination) · Naitik (video recording)  
+**Owners:** Arnav (smoke test, credits, disclosures, submission coordination) · Neev (AWS deployment) · Naitik (video recording)  
 **Target Freeze:** 1:00 PM IST · **Video Done:** 4:00 PM IST · **Verify Links & Writeup:** 7:00 PM IST · **Submit:** 9:00 PM IST (3-hour buffer before midnight Dec 20 close).
 
 ---
 
 ## 1. Pre-Submission Verification
+
+- [x] **Local backend implementation:** API handlers, replay, DynamoDB storage, monitor Lambda, SNS handling, and SAM template exist in the repository.
+- [x] **Local backend tests:** `python3 -m unittest discover -s tests -v` passes.
+- [x] **Fixture and benchmark validation:** `python3 scripts/validate_fixtures.py --print-benchmark` passes.
+- [ ] **AWS template deployment:** Requires valid AWS credentials and SAM CLI access.
+- [ ] **SNS confirmation:** Requires a reachable team inbox and confirmed subscription.
 
 - [ ] **Smoke test passes** on deployed Amplify + API Gateway + DynamoDB + EventBridge + SNS stack (`scripts/smoke_test_aws.py`).
 - [ ] **Benchmark & fixture tests pass** on final commit (`python3 -m unittest discover -s tests -v` and `python3 scripts/validate_fixtures.py --print-benchmark`).

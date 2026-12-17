@@ -33,3 +33,10 @@ Per Section 5 of the Fog Mode Product Plan, any live feed candidate must satisfy
 - Because the live feed check is not required to demonstrate the core decision engine (arrival cut-offs, staleness widening, and explicit backup withdrawal), locking the synthetic fixture tonight eliminates integration risk for Dec 18–20.
 - All responses expose `"is_synthetic": true`, and the UI, README, and demo video explicitly disclose that `DEMO_JCT`, `WS-101`, `WS-212`, `WS-218`, and `WS-242` are synthetic.
 - Because `POST /trips/{id}/updates` accepts the exact normalized observation contract (`run_id`, `stop_id`, `observed_at`, `source`, `timing_bounds`, `platform`, `train_state`), any authorized future rail feed adapter can plug directly into the same Python decision module without changing the engine or frontend.
+
+## 4. Implementation Status
+
+- The replay and manual update API accepts and validates the normalized contract.
+- The synthetic replay uses the versioned fixtures in `fixtures/v1/`.
+- Manual observations are evaluated with the repository reference evaluator so freshness, transfer bands, and backup selection remain consistent with the frozen rules.
+- A future authorized data adapter can normalize source events into `POST /trips/{id}/updates`; no live feed is required for the Dec 20 MVP.

@@ -4,6 +4,8 @@
 > **Timezone:** All timestamps MUST be timezone-aware ISO-8601 strings in IST (`+05:30`), e.g. `2026-12-20T17:35:00+05:30`.  
 > **Synthetic Disclosure:** All v1 reference fixtures (`DEMO_JCT`, `WS-101`, `WS-212`, `WS-218`, `WS-242`) are synthetic and MUST be surfaced with `"is_synthetic": true` in API responses and labeled in UI/video/README.
 
+**Implementation Status:** The Lambda API and DynamoDB/SNS/EventBridge infrastructure are implemented in `backend/` and `template.yaml`. AWS deployment remains pending valid AWS credentials and SAM CLI access.
+
 ---
 
 ## 1. Canonical Identifiers
@@ -77,7 +79,7 @@ Returns `trip_id`, `trip_token` (bearer secret, returned on creation only), `tri
 1. `observed_at`, `timing_bounds.earliest`, `timing_bounds.latest` MUST include explicit timezone offsets (`+05:30` / aware).
 2. `timing_bounds.earliest <= timing_bounds.latest` (and equal when `train_state` is `"arrived"` or `"departed"`). `timing_bounds` may be `null` only when `train_state` is `"cancelled"` or `"unavailable"`.
 3. **Monotonicity / Idempotency:** For a given `(trip_id, run_id, stop_id)`, if `observed_at <= latest_snapshot.observed_at`, reject with `409 Conflict` (`"error": "stale_or_duplicate_observation"`).
-4. In DynamoDB, enforce with `ConditionExpression: attribute_not_exists(pk) OR observed_at < :new_observed_at`.
+4. In DynamoDB, enforce with `observed_at_epoch_ms < :new_epoch_ms` and conditional key protection. The implementation rejects older or duplicate observations with HTTP `409`.
 
 ### 3.3 Replay Advance (`POST /trips/{id}/replay/advance`)
 

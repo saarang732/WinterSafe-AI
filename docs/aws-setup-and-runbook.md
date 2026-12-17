@@ -3,6 +3,8 @@
 **Owners:** Arnav (setup notes & Dec 20 smoke test) · Neev (backend deploy & SNS confirmation before Dec 18)  
 **Target Region:** `ap-south-1` (Mumbai, closest to IST demo users) — or your team's active AWS Winter Hacks region with available credits.
 
+**Implementation Status:** Backend code and `template.yaml` are complete locally. Deployment requires valid AWS credentials, the AWS SAM CLI, and an SNS-confirmed team inbox.
+
 ---
 
 ## 1. AWS Architecture Summary (Minimal, Zero-Bloat MVP)
@@ -22,12 +24,25 @@
 ## 2. Pre-Dec 18 Gate (Neev + Arnav to Confirm Tonight)
 
 - [ ] **AWS Account & Credits:** Confirm active AWS account, region (`ap-south-1` or agreed region), and hackathon credit balance / billing alarm.
-- [ ] **IAM & SAM CLI Access:** Confirm Neev can run `sam build && sam deploy` (or equivalent IaC/CLI deploy) without permission errors.
+- [ ] **IAM & SAM CLI Access:** Confirm Neev can run `sam build && sam deploy --guided` (or equivalent IaC/CLI deploy) without permission errors.
 - [ ] **SNS Email Topic & Confirmation:**
   1. Create SNS topic `wintersafe-fog-alerts`.
   2. Subscribe the designated team inbox (`--protocol email`).
   3. **Open the inbox and click `Confirm subscription`** so status changes from `PendingConfirmation` to a confirmed Subscription ARN.
   4. Send one manual test publish (`aws sns publish`) and confirm arrival in the inbox (check Spam/Promotions and move to Primary).
+
+After installing the SAM CLI and configuring valid AWS credentials:
+
+```bash
+sam build --template-file template.yaml
+sam deploy --guided --template-file template.yaml
+```
+
+Use the deployed stack outputs to configure:
+
+- API base URL for `scripts/smoke_test_aws.py`
+- DynamoDB table name
+- SNS topic ARN
 
 ---
 
@@ -35,14 +50,14 @@
 
 ### A. Snapshot Monotonicity (`(run_id, stop_id)`)
 Store latest snapshot per `(trip_id, run_id, stop_id)` with `observed_at` in ISO-8601 UTC/IST (note: `+05:30` strings in the same timezone sort lexicographically, or store `observed_at_epoch_ms` integer for safe numeric comparison):
-- `ConditionExpression`: `attribute_not_exists(pk) OR observed_at_epoch_ms < :new_epoch_ms`
+- `ConditionExpression`: `attribute_not_exists(sk) OR observed_at_epoch_ms < :new_epoch_ms`
 - On `ConditionalCheckFailedException`: return HTTP `409 Conflict` (`stale_or_duplicate_observation`).
 
 ### B. Alert Intent Deduplication (Claim Before Publish)
 Before calling `sns.publish(...)`, claim the alert intent in DynamoDB:
 - Key: `pk = TRIP#<trip_id>`, `sk = ALERT#<episode_id>#<trigger_type>#<transition_seq>`
 - Initial `delivery_state = "claimed"`, `event_id = <lambda_request_id>`
-- `ConditionExpression`: `attribute_not_exists(pk)`
+- `ConditionExpression`: `attribute_not_exists(sk)`
 - **Only if the conditional put succeeds:** call `sns.publish(...)`:
   - On success: update item `delivery_state = "published"`, `sns_message_id = resp["MessageId"]`.
   - On retryable SNS failure (e.g. `Throttling` / `InternalError`): retry up to 2–3 times with short backoff; if still failing, update `delivery_state = "failed"`.
