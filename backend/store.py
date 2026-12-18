@@ -111,7 +111,10 @@ class DynamoStore:
         self.table.put_item(Item=item)
 
     def get(self, pk: str, sk: str) -> dict[str, Any] | None:
-        response = self.table.get_item(Key={"pk": pk, "sk": sk})
+        response = self.table.get_item(
+    Key={"pk": pk, "sk": sk},
+    ConsistentRead=True,
+)
         return response.get("Item")
 
     def put_trip(self, trip: dict[str, Any]) -> None:
@@ -166,7 +169,7 @@ class DynamoStore:
 
     def get_decision(self, trip_id: str) -> dict[str, Any] | None:
         item = self.get(f"TRIP#{trip_id}", "DECISION")
-        return item
+        return item.get("decision") if item else None
 
     def list_operator_replays(self) -> list[dict[str, Any]]:
         response = self.table.query(
