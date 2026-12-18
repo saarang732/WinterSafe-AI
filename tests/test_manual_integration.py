@@ -435,3 +435,121 @@ def test_dynamodb_decimal_serialization():
     assert body["margin"] == 18
 
     assert body["age"] == 1.5
+
+def test_inbound_cancellation_through_api():
+    body = create_manual()
+    trip_id = body["trip_id"]
+
+    update(trip_id, observation())
+
+    cancelled = observation(
+        run_id=INBOUND,
+        observed="17:40",
+        earliest=None,
+        latest=None,
+        platform="2",
+        state="cancelled",
+    )
+
+    body = update(trip_id, cancelled)
+    decision = body["decision"]
+
+    assert decision["status"] == "status_unavailable"
+    assert decision["inbound"]["train_state"] == "cancelled"
+    assert decision["recommended_candidate"] is None
+    assert decision["ready_window"]["latest"] is None
+    assert "cancelled" in decision["reason"].lower()
+
+
+def test_inbound_cancellation_recovery():
+    body = create_manual()
+    trip_id = body["trip_id"]
+
+    cancelled = observation(
+        run_id=INBOUND,
+        observed="17:40",
+        earliest=None,
+        latest=None,
+        platform="2",
+        state="cancelled",
+    )
+
+    update(trip_id, cancelled)
+
+    recovered = observation(
+        run_id=INBOUND,
+        observed="17:41",
+        earliest="17:48",
+        latest="17:52",
+        platform="2",
+        state="estimated",
+    )
+
+    body = update(trip_id, recovered)
+    decision = body["decision"]
+
+    assert decision["status"] == "on_track"
+    assert decision["original_service"]["margin_minutes"] == 4
+    assert decision["recommended_candidate"] is not None
+
+def test_manual_observation_with_seconds():
+    body = create_manual()
+    trip_id = body["trip_id"]
+
+    payload = observation()
+
+    payload["observed_at"] = (
+        "2026-12-20T17:35:30+05:30"
+    )
+
+    payload["timing_bounds"]["earliest"] = (
+        "2026-12-20T17:48:30+05:30"
+    )
+
+    payload["timing_bounds"]["latest"] = (
+        "2026-12-20T17:52:30+05:30"
+    )
+
+    body = update(trip_id, payload)
+    decision = body["decision"]
+
+    assert decision["status"] == "on_track"
+
+    assert (
+        decision["original_service"]["margin_minutes"]
+        == 3
+    )
+
+    assert decision["ready_window"]["latest"] == (
+        "2026-12-20T18:08:30+05:30"
+    )
+
+
+def test_manual_precise_freshness_boundary():
+    body = create_manual()
+    trip_id = body["trip_id"]
+
+    update(trip_id, observation())
+
+    payload = observation(
+        run_id=ORIGINAL,
+        observed="17:45",
+        earliest="18:12",
+        latest="18:12",
+        platform="3",
+        state="estimated",
+    )
+
+    payload["observed_at"] = (
+        "2026-12-20T17:45:01+05:30"
+    )
+
+    body = update(trip_id, payload)
+    decision = body["decision"]
+
+    assert decision["status"] == "at_risk"
+
+    assert (
+        decision["original_service"]["margin_minutes"]
+        == -4
+    )

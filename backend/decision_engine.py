@@ -35,11 +35,12 @@ def parse_ist(value: str) -> datetime:
     return dt
 
 
-def minutes_between(later: datetime, earlier: datetime) -> int:
-    """Return exact integer minutes between two datetimes (raises if non-integral)."""
+def minutes_between(
+    later: datetime,
+    earlier: datetime,
+) -> int:
+    """Return whole minutes, rounded down conservatively."""
     seconds = (later - earlier).total_seconds()
-    if seconds % 60 != 0:
-        raise ValueError(f"Non-minute delta {seconds}s between {earlier} and {later}")
     return int(seconds // 60)
 
 
@@ -106,7 +107,17 @@ def resolve_onward_departure(
 
     if onward_obs is not None:
         obs_at = parse_ist(onward_obs["observed_at"])
-        obs_age = minutes_between(evaluated_at, obs_at)
+        if obs_at > evaluated_at:
+            return (
+                sched_dep,
+                sched_dep,
+                "scheduled_assumption",
+                "estimated",
+                platform,
+            )
+        obs_age = (
+            evaluated_at - obs_at
+        ).total_seconds() / 60
         state = onward_obs["train_state"]
         if onward_obs.get("platform") is not None:
             platform = onward_obs["platform"]
@@ -133,6 +144,30 @@ def resolve_onward_departure(
 
     return sched_dep, sched_dep, "scheduled_assumption", "estimated", platform
 
+def is_matching_route(
+    candidate,
+    original,
+    station_id,
+):
+    """Check that a backup serves the same route."""
+
+    origin = candidate.get("origin_station_id")
+    destination = candidate.get("destination_station_id")
+    original_destination = original.get(
+        "destination_station_id"
+    )
+
+    if origin is not None and origin != station_id:
+        return False
+
+    if (
+        destination is not None
+        and original_destination is not None
+        and destination != original_destination
+    ):
+        return False
+
+    return True
 
 def evaluate_trip(
     evaluated_at: datetime,
@@ -161,7 +196,7 @@ def evaluate_trip(
     )
 
     # Freshness and inbound effective bounds
-    if inbound_obs is None or inbound_obs["train_state"] == "unavailable":
+    if ( inbound_obs is None or inbound_obs["train_state"] in ( "unavailable", "cancelled", ) ):
         freshness_state = "unavailable"
         age_min = None
         widening = 0
@@ -177,17 +212,21 @@ def evaluate_trip(
         is_actual_arrival = True
     else:
         obs_at = parse_ist(inbound_obs["observed_at"])
-        age_min = minutes_between(evaluated_at, obs_at)
-        if age_min < 0:
+        exact_age = (
+            evaluated_at - obs_at
+        ).total_seconds() / 60
+
+        age_min = int(exact_age)
+        if exact_age < 0:
             raise ValueError(f"Observation {obs_at} is in the future vs {evaluated_at}")
         raw_l = parse_ist(inbound_obs["timing_bounds"]["earliest"])
         raw_u = parse_ist(inbound_obs["timing_bounds"]["latest"])
         is_actual_arrival = False
-        if age_min <= fresh_max:
+        if exact_age <= fresh_max:
             freshness_state = "fresh"
             widening = 0
             eta_l, eta_u = raw_l, raw_u
-        elif age_min <= stale_max:
+        elif exact_age <= stale_max:
             freshness_state = "stale"
             widening = widen_min
             eta_l = raw_l
@@ -227,9 +266,17 @@ def evaluate_trip(
     rec_next_day = False
     rec_provisional = False
     best_departure = None
+    inbound_cancelled = (
+        inbound_obs is not None
+        and inbound_obs["train_state"] == "cancelled"
+    )
 
     for cand in onward_services:
+        if inbound_cancelled:
+            break
         if cand["run_id"] == original_run_id:
+            continue
+        if not is_matching_route(cand, orig_service, station_id):
             continue
 
         dep_l, dep_u, _, c_state, c_plat = (
@@ -291,11 +338,17 @@ def evaluate_trip(
             rec_provisional = False
             best_departure = dep_l
 
-    no_backup_msg = (
-        "No suitable onward service in the available timetable."
-        if rec_run_id is None
-        else None
-    )
+    if inbound_cancelled:
+        no_backup_msg = (
+            "The inbound service has been cancelled. "
+            "Arrange alternative transport to the interchange."
+        )
+    elif rec_run_id is None:
+        no_backup_msg = (
+            "No suitable onward service in the available timetable."
+        )
+    else:
+        no_backup_msg = None
 
     return EvalResult(
         freshness_state=freshness_state,
@@ -390,13 +443,24 @@ def select_best_backup(
         "freshness_policy"
     ]["stale_max_age_minutes"]
 
+    original_service = next(
+        service
+        for service in onward_services
+        if service["run_id"] == original_run_id
+    )
+
     for service in onward_services:
 
         run_id = service["run_id"]
 
         if run_id == original_run_id:
             continue
-
+        if not is_matching_route(
+            service,
+            original_service,
+            station_id,
+        ):
+            continue
         onward_obs = onward_obs_by_run.get(run_id)
 
         departure_low, _, basis, state, _ = (

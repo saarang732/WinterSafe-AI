@@ -652,6 +652,12 @@ def build_decision(
 
     reason = build_reason(result)
 
+    if inbound_data.get("train_state") == "cancelled":
+        reason = (
+            "The inbound service has been cancelled. "
+            "The onward connection cannot be reliably evaluated."
+        )
+
     if withdrawn:
         reason += " " + withdrawn["reason"]
 
@@ -730,7 +736,7 @@ def build_decision(
             else None
         ),
 
-        "next_action": build_next_action(result),
+        "next_action": ( "Arrange alternative transport to the interchange." if inbound_data.get("train_state") == "cancelled" else build_next_action(result) ),
 
         "headline": (
             f"{STATUS_LABELS[result.status]} "
