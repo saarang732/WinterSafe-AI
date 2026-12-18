@@ -1,0 +1,604 @@
+{
+  "benchmark_id": "wintersafe-fog-benchmark-v1",
+  "is_synthetic": true,
+  "engine": "backend.decision_engine.evaluate_trip",
+  "total_cases": 14,
+  "total_evaluations": 36,
+  "missed_or_cancelled_cases": 10,
+  "caught_cases": 4,
+  "production_wintersafe": {
+    "timely_warnings": 10,
+    "unnecessary_warnings": 1,
+    "workable_backups": 10,
+    "conservative_tradeoffs": 3
+  },
+  "reference_wintersafe": {
+    "timely_warnings": 10,
+    "unnecessary_warnings": 1,
+    "workable_backups": 10,
+    "conservative_tradeoffs": 3
+  },
+  "baseline_point_eta_10m": {
+    "timely_warnings": 2,
+    "unnecessary_warnings": 0,
+    "workable_backups": 6,
+    "conservative_tradeoffs": 0
+  },
+  "reference_consistency": {
+    "matching_evaluations": 36,
+    "mismatch_count": 0,
+    "metrics_match": true,
+    "mismatches": []
+  },
+  "caught_cases_ever_warned": 2,
+  "rows": [
+    {
+      "case_id": "bm_01_demo_canonical_shift",
+      "scenario_name": "Canonical Demo: Fog silence + P8 platform shift",
+      "original_caught": false,
+      "actual_ready": "2026-12-20T18:20:00+05:30",
+      "first_warning_at": "2026-12-20T17:46:00+05:30",
+      "ever_warned": true,
+      "final_status": "likely_miss",
+      "final_margin_minutes": -12,
+      "recommended_run_id": "2026-12-20:WS-242",
+      "earliest_catchable_backup": "2026-12-20:WS-242",
+      "timely_warning": true,
+      "workable_backup": true,
+      "unnecessary_warning": false,
+      "conservative_tradeoff": false,
+      "checkpoints": [
+        {
+          "evaluated_at": "2026-12-20T17:35:00+05:30",
+          "status": "on_track",
+          "freshness": "fresh",
+          "margin_minutes": 4,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 10
+        },
+        {
+          "evaluated_at": "2026-12-20T17:46:00+05:30",
+          "status": "at_risk",
+          "freshness": "stale",
+          "margin_minutes": -4,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 2
+        },
+        {
+          "evaluated_at": "2026-12-20T17:47:00+05:30",
+          "status": "at_risk",
+          "freshness": "stale",
+          "margin_minutes": -4,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 2
+        },
+        {
+          "evaluated_at": "2026-12-20T17:49:00+05:30",
+          "status": "likely_miss",
+          "freshness": "fresh",
+          "margin_minutes": -12,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 18
+        }
+      ],
+      "baseline_warned": false,
+      "baseline_recommended_run_id": "2026-12-20:WS-218"
+    },
+    {
+      "case_id": "bm_02_clear_on_track_same_platform",
+      "scenario_name": "Same-platform smooth transfer (no false alarm)",
+      "original_caught": true,
+      "actual_ready": "2026-12-20T18:05:00+05:30",
+      "first_warning_at": null,
+      "ever_warned": false,
+      "final_status": "on_track",
+      "final_margin_minutes": 5,
+      "recommended_run_id": "2026-12-20:WS-218",
+      "earliest_catchable_backup": "2026-12-20:WS-218",
+      "timely_warning": false,
+      "workable_backup": false,
+      "unnecessary_warning": false,
+      "conservative_tradeoff": false,
+      "checkpoints": [
+        {
+          "evaluated_at": "2026-12-20T17:35:00+05:30",
+          "status": "on_track",
+          "freshness": "fresh",
+          "margin_minutes": 5,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 11
+        },
+        {
+          "evaluated_at": "2026-12-20T17:40:00+05:30",
+          "status": "on_track",
+          "freshness": "fresh",
+          "margin_minutes": 5,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 11
+        },
+        {
+          "evaluated_at": "2026-12-20T17:44:00+05:30",
+          "status": "on_track",
+          "freshness": "fresh",
+          "margin_minutes": 5,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 11
+        }
+      ],
+      "baseline_warned": false,
+      "baseline_recommended_run_id": "2026-12-20:WS-218"
+    },
+    {
+      "case_id": "bm_03_long_crossing_traps_baseline",
+      "scenario_name": "P8->P3 crossing makes 18:12 impossible despite optimistic 17:56 midpoint",
+      "original_caught": false,
+      "actual_ready": "2026-12-20T18:16:00+05:30",
+      "first_warning_at": "2026-12-20T17:38:00+05:30",
+      "ever_warned": true,
+      "final_status": "at_risk",
+      "final_margin_minutes": -8,
+      "recommended_run_id": "2026-12-20:WS-242",
+      "earliest_catchable_backup": "2026-12-20:WS-218",
+      "timely_warning": true,
+      "workable_backup": true,
+      "unnecessary_warning": false,
+      "conservative_tradeoff": true,
+      "checkpoints": [
+        {
+          "evaluated_at": "2026-12-20T17:38:00+05:30",
+          "status": "at_risk",
+          "freshness": "fresh",
+          "margin_minutes": -8,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 22
+        },
+        {
+          "evaluated_at": "2026-12-20T17:42:00+05:30",
+          "status": "at_risk",
+          "freshness": "fresh",
+          "margin_minutes": -8,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 22
+        }
+      ],
+      "baseline_warned": false,
+      "baseline_recommended_run_id": "2026-12-20:WS-218"
+    },
+    {
+      "case_id": "bm_04_extra_time_walker_miss",
+      "scenario_name": "Extra-time rider misses 18:12 and 18:18; baseline misses both",
+      "original_caught": false,
+      "actual_ready": "2026-12-20T18:19:00+05:30",
+      "first_warning_at": "2026-12-20T17:36:00+05:30",
+      "ever_warned": true,
+      "final_status": "at_risk",
+      "final_margin_minutes": -8,
+      "recommended_run_id": "2026-12-20:WS-242",
+      "earliest_catchable_backup": "2026-12-20:WS-242",
+      "timely_warning": true,
+      "workable_backup": true,
+      "unnecessary_warning": false,
+      "conservative_tradeoff": false,
+      "checkpoints": [
+        {
+          "evaluated_at": "2026-12-20T17:36:00+05:30",
+          "status": "at_risk",
+          "freshness": "fresh",
+          "margin_minutes": -8,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 22
+        },
+        {
+          "evaluated_at": "2026-12-20T17:40:00+05:30",
+          "status": "at_risk",
+          "freshness": "fresh",
+          "margin_minutes": -8,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 22
+        }
+      ],
+      "baseline_warned": false,
+      "baseline_recommended_run_id": "2026-12-20:WS-218"
+    },
+    {
+      "case_id": "bm_05_stale_blackout_hides_delay",
+      "scenario_name": "Telemetry goes silent for 18 min before actual 18:05 arrival",
+      "original_caught": false,
+      "actual_ready": "2026-12-20T18:19:00+05:30",
+      "first_warning_at": "2026-12-20T17:45:00+05:30",
+      "ever_warned": true,
+      "final_status": "at_risk",
+      "final_margin_minutes": -7,
+      "recommended_run_id": "2026-12-20:WS-242",
+      "earliest_catchable_backup": "2026-12-20:WS-242",
+      "timely_warning": true,
+      "workable_backup": true,
+      "unnecessary_warning": false,
+      "conservative_tradeoff": false,
+      "checkpoints": [
+        {
+          "evaluated_at": "2026-12-20T17:30:00+05:30",
+          "status": "on_track",
+          "freshness": "fresh",
+          "margin_minutes": 1,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 7
+        },
+        {
+          "evaluated_at": "2026-12-20T17:45:00+05:30",
+          "status": "at_risk",
+          "freshness": "stale",
+          "margin_minutes": -7,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 23
+        },
+        {
+          "evaluated_at": "2026-12-20T17:46:00+05:30",
+          "status": "at_risk",
+          "freshness": "stale",
+          "margin_minutes": -7,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 23
+        }
+      ],
+      "baseline_warned": false,
+      "baseline_recommended_run_id": "2026-12-20:WS-218"
+    },
+    {
+      "case_id": "bm_06_conservative_tradeoff_fast_walker",
+      "scenario_name": "Trade-off: Fast walker catches 18:18, WinterSafe conservatively picks 18:42",
+      "original_caught": false,
+      "actual_ready": "2026-12-20T18:16:00+05:30",
+      "first_warning_at": "2026-12-20T17:45:00+05:30",
+      "ever_warned": true,
+      "final_status": "likely_miss",
+      "final_margin_minutes": -12,
+      "recommended_run_id": "2026-12-20:WS-242",
+      "earliest_catchable_backup": "2026-12-20:WS-218",
+      "timely_warning": true,
+      "workable_backup": true,
+      "unnecessary_warning": false,
+      "conservative_tradeoff": true,
+      "checkpoints": [
+        {
+          "evaluated_at": "2026-12-20T17:45:00+05:30",
+          "status": "likely_miss",
+          "freshness": "fresh",
+          "margin_minutes": -12,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 18
+        },
+        {
+          "evaluated_at": "2026-12-20T17:48:00+05:30",
+          "status": "likely_miss",
+          "freshness": "fresh",
+          "margin_minutes": -12,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 18
+        }
+      ],
+      "baseline_warned": false,
+      "baseline_recommended_run_id": "2026-12-20:WS-218"
+    },
+    {
+      "case_id": "bm_07_stale_false_alarm_still_catches",
+      "scenario_name": "Trade-off: Stale 13m pause triggers heads-up, then train arrives on time",
+      "original_caught": true,
+      "actual_ready": "2026-12-20T18:03:00+05:30",
+      "first_warning_at": "2026-12-20T17:46:00+05:30",
+      "ever_warned": true,
+      "final_status": "at_risk",
+      "final_margin_minutes": -3,
+      "recommended_run_id": "2026-12-20:WS-218",
+      "earliest_catchable_backup": "2026-12-20:WS-218",
+      "timely_warning": false,
+      "workable_backup": false,
+      "unnecessary_warning": true,
+      "conservative_tradeoff": false,
+      "checkpoints": [
+        {
+          "evaluated_at": "2026-12-20T17:34:00+05:30",
+          "status": "on_track",
+          "freshness": "fresh",
+          "margin_minutes": 5,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 11
+        },
+        {
+          "evaluated_at": "2026-12-20T17:46:00+05:30",
+          "status": "at_risk",
+          "freshness": "stale",
+          "margin_minutes": -3,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 3
+        },
+        {
+          "evaluated_at": "2026-12-20T17:47:00+05:30",
+          "status": "at_risk",
+          "freshness": "stale",
+          "margin_minutes": -3,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 3
+        }
+      ],
+      "baseline_warned": false,
+      "baseline_recommended_run_id": "2026-12-20:WS-218"
+    },
+    {
+      "case_id": "bm_08_original_cancelled",
+      "scenario_name": "Original WS-212 cancelled; backup WS-218 caught cleanly",
+      "original_caught": false,
+      "actual_ready": "2026-12-20T18:04:00+05:30",
+      "first_warning_at": "2026-12-20T17:36:00+05:30",
+      "ever_warned": true,
+      "final_status": "likely_miss",
+      "final_margin_minutes": null,
+      "recommended_run_id": "2026-12-20:WS-218",
+      "earliest_catchable_backup": "2026-12-20:WS-218",
+      "timely_warning": true,
+      "workable_backup": true,
+      "unnecessary_warning": false,
+      "conservative_tradeoff": false,
+      "checkpoints": [
+        {
+          "evaluated_at": "2026-12-20T17:35:00+05:30",
+          "status": "on_track",
+          "freshness": "fresh",
+          "margin_minutes": 4,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 10
+        },
+        {
+          "evaluated_at": "2026-12-20T17:36:00+05:30",
+          "status": "likely_miss",
+          "freshness": "fresh",
+          "margin_minutes": null,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 10
+        }
+      ],
+      "baseline_warned": true,
+      "baseline_recommended_run_id": "2026-12-20:WS-218"
+    },
+    {
+      "case_id": "bm_09_onward_delay_saves_connection",
+      "scenario_name": "Inbound delayed, but WS-212 also delayed 10m restoring transfer",
+      "original_caught": true,
+      "actual_ready": "2026-12-20T18:15:00+05:30",
+      "first_warning_at": null,
+      "ever_warned": false,
+      "final_status": "on_track",
+      "final_margin_minutes": 4,
+      "recommended_run_id": "2026-12-20:WS-218",
+      "earliest_catchable_backup": "2026-12-20:WS-218",
+      "timely_warning": false,
+      "workable_backup": false,
+      "unnecessary_warning": false,
+      "conservative_tradeoff": false,
+      "checkpoints": [
+        {
+          "evaluated_at": "2026-12-20T17:44:00+05:30",
+          "status": "on_track",
+          "freshness": "fresh",
+          "margin_minutes": 4,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 0
+        },
+        {
+          "evaluated_at": "2026-12-20T17:45:00+05:30",
+          "status": "on_track",
+          "freshness": "fresh",
+          "margin_minutes": 4,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 0
+        }
+      ],
+      "baseline_warned": false,
+      "baseline_recommended_run_id": "2026-12-20:WS-218"
+    },
+    {
+      "case_id": "bm_10_unknown_platform_long_walk",
+      "scenario_name": "Platform unassigned in fog; actual arrival lands at far Platform 8",
+      "original_caught": false,
+      "actual_ready": "2026-12-20T18:15:00+05:30",
+      "first_warning_at": "2026-12-20T17:38:00+05:30",
+      "ever_warned": true,
+      "final_status": "at_risk",
+      "final_margin_minutes": -7,
+      "recommended_run_id": "2026-12-20:WS-242",
+      "earliest_catchable_backup": "2026-12-20:WS-218",
+      "timely_warning": true,
+      "workable_backup": true,
+      "unnecessary_warning": false,
+      "conservative_tradeoff": true,
+      "checkpoints": [
+        {
+          "evaluated_at": "2026-12-20T17:38:00+05:30",
+          "status": "at_risk",
+          "freshness": "fresh",
+          "margin_minutes": -7,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 23
+        },
+        {
+          "evaluated_at": "2026-12-20T17:39:00+05:30",
+          "status": "at_risk",
+          "freshness": "fresh",
+          "margin_minutes": -7,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 23
+        }
+      ],
+      "baseline_warned": false,
+      "baseline_recommended_run_id": "2026-12-20:WS-218"
+    },
+    {
+      "case_id": "bm_11_severe_fog_backup_cascade",
+      "scenario_name": "Heavy fog pushes ETA to 18:22\u201318:28, forcing jump to WS-260 (19:10)",
+      "original_caught": false,
+      "actual_ready": "2026-12-20T18:45:00+05:30",
+      "first_warning_at": "2026-12-20T17:40:00+05:30",
+      "ever_warned": true,
+      "final_status": "likely_miss",
+      "final_margin_minutes": -38,
+      "recommended_run_id": "2026-12-20:WS-260",
+      "earliest_catchable_backup": "2026-12-20:WS-260",
+      "timely_warning": true,
+      "workable_backup": true,
+      "unnecessary_warning": false,
+      "conservative_tradeoff": false,
+      "checkpoints": [
+        {
+          "evaluated_at": "2026-12-20T17:40:00+05:30",
+          "status": "likely_miss",
+          "freshness": "fresh",
+          "margin_minutes": -20,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 10
+        },
+        {
+          "evaluated_at": "2026-12-20T17:52:00+05:30",
+          "status": "likely_miss",
+          "freshness": "fresh",
+          "margin_minutes": -38,
+          "recommended_run_id": "2026-12-20:WS-260",
+          "recommended_margin_minutes": 20
+        }
+      ],
+      "baseline_warned": true,
+      "baseline_recommended_run_id": "2026-12-20:WS-242"
+    },
+    {
+      "case_id": "bm_12_recovery_after_temporary_risk",
+      "scenario_name": "Temporary fog slowdown recovers on fresh update; original WS-212 caught",
+      "original_caught": true,
+      "actual_ready": "2026-12-20T18:02:00+05:30",
+      "first_warning_at": "2026-12-20T17:45:00+05:30",
+      "ever_warned": true,
+      "final_status": "on_track",
+      "final_margin_minutes": 7,
+      "recommended_run_id": "2026-12-20:WS-218",
+      "earliest_catchable_backup": "2026-12-20:WS-218",
+      "timely_warning": false,
+      "workable_backup": false,
+      "unnecessary_warning": false,
+      "conservative_tradeoff": false,
+      "checkpoints": [
+        {
+          "evaluated_at": "2026-12-20T17:34:00+05:30",
+          "status": "on_track",
+          "freshness": "fresh",
+          "margin_minutes": 4,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 10
+        },
+        {
+          "evaluated_at": "2026-12-20T17:45:00+05:30",
+          "status": "at_risk",
+          "freshness": "stale",
+          "margin_minutes": -4,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 2
+        },
+        {
+          "evaluated_at": "2026-12-20T17:46:00+05:30",
+          "status": "at_risk",
+          "freshness": "stale",
+          "margin_minutes": -4,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 2
+        },
+        {
+          "evaluated_at": "2026-12-20T17:48:00+05:30",
+          "status": "on_track",
+          "freshness": "fresh",
+          "margin_minutes": 7,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 13
+        },
+        {
+          "evaluated_at": "2026-12-20T17:49:00+05:30",
+          "status": "on_track",
+          "freshness": "fresh",
+          "margin_minutes": 7,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 13
+        }
+      ],
+      "baseline_warned": false,
+      "baseline_recommended_run_id": "2026-12-20:WS-218"
+    },
+    {
+      "case_id": "bm_13_backup_ws218_cancelled_too",
+      "scenario_name": "Original WS-212 missed and WS-218 cancelled; WS-242 recommended",
+      "original_caught": false,
+      "actual_ready": "2026-12-20T18:16:00+05:30",
+      "first_warning_at": "2026-12-20T17:42:00+05:30",
+      "ever_warned": true,
+      "final_status": "at_risk",
+      "final_margin_minutes": -6,
+      "recommended_run_id": "2026-12-20:WS-242",
+      "earliest_catchable_backup": "2026-12-20:WS-242",
+      "timely_warning": true,
+      "workable_backup": true,
+      "unnecessary_warning": false,
+      "conservative_tradeoff": false,
+      "checkpoints": [
+        {
+          "evaluated_at": "2026-12-20T17:42:00+05:30",
+          "status": "at_risk",
+          "freshness": "fresh",
+          "margin_minutes": -6,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 24
+        },
+        {
+          "evaluated_at": "2026-12-20T17:43:00+05:30",
+          "status": "at_risk",
+          "freshness": "fresh",
+          "margin_minutes": -6,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 24
+        }
+      ],
+      "baseline_warned": false,
+      "baseline_recommended_run_id": "2026-12-20:WS-242"
+    },
+    {
+      "case_id": "bm_14_narrow_miss_on_wide_uncertainty",
+      "scenario_name": "Wide fog spread (17:52\u201318:01) makes baseline falsely think 18:12 is safe",
+      "original_caught": false,
+      "actual_ready": "2026-12-20T18:15:00+05:30",
+      "first_warning_at": "2026-12-20T17:38:00+05:30",
+      "ever_warned": true,
+      "final_status": "at_risk",
+      "final_margin_minutes": -5,
+      "recommended_run_id": "2026-12-20:WS-218",
+      "earliest_catchable_backup": "2026-12-20:WS-218",
+      "timely_warning": true,
+      "workable_backup": true,
+      "unnecessary_warning": false,
+      "conservative_tradeoff": false,
+      "checkpoints": [
+        {
+          "evaluated_at": "2026-12-20T17:38:00+05:30",
+          "status": "at_risk",
+          "freshness": "fresh",
+          "margin_minutes": -5,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 1
+        },
+        {
+          "evaluated_at": "2026-12-20T17:39:00+05:30",
+          "status": "at_risk",
+          "freshness": "fresh",
+          "margin_minutes": -5,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 1
+        }
+      ],
+      "baseline_warned": false,
+      "baseline_recommended_run_id": "2026-12-20:WS-218"
+    }
+  ]
+}
