@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 from typing import Any
+from unittest import result
 
 from .decision_engine import (
     evaluate_trip,
@@ -448,6 +449,30 @@ def build_candidate_response(
 
     return details
 
+def compute_earliest_shortfall(
+    ready_earliest,
+    departure_latest,
+):
+    if (
+        ready_earliest is None
+        or departure_latest is None
+    ):
+        return None
+
+    ready_earliest = parse_time(
+        ready_earliest
+    )
+
+    departure_latest = parse_time(
+        departure_latest
+    )
+
+    difference = (
+        ready_earliest - departure_latest
+    ).total_seconds() / 60
+
+    return max(0, int(difference))
+
 def build_decision(
     evaluated_at,
     inbound_obs,
@@ -499,19 +524,15 @@ def build_decision(
 
         "margin_minutes": result.margin_minutes,
 
-        "earliest_shortfall_minutes": (
-            max(0, -result.margin_minutes)
-            if result.margin_minutes is not None
-            else None
+        "earliest_shortfall_minutes": compute_earliest_shortfall(
+            result.ready_earliest,
+            original_details["departure_window"]["latest"],
         ),
     })
 
     recommended = None
 
-    if (
-        result.recommended_run_id
-        and result.status != "on_track"
-    ):
+    if result.recommended_run_id:
         service = get_service(
             onward_services,
             result.recommended_run_id,

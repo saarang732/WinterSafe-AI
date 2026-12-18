@@ -79,7 +79,7 @@ def test_computational_replay_backups():
         )
 
     assert backups == [
-        None,
+        "WS-218",
         "WS-218",
         "WS-218",
         "WS-242",
@@ -195,7 +195,18 @@ def test_builder_initial_checkpoint():
         == 4
     )
 
-    assert decision["recommended_candidate"] is None
+    assert decision["recommended_candidate"] is not None
+
+    assert (
+        decision["recommended_candidate"]["service_code"]
+        == "WS-218"
+    )
+
+    assert (
+        decision["recommended_candidate"]["margin_minutes"]
+        == 10
+    )
+    
 
 
 def test_builder_stale_checkpoint():
@@ -285,3 +296,47 @@ def test_builder_dynamic_withdrawal():
     assert withdrawal["eta_change_minutes"] == 2
 
     assert withdrawal["transfer_change_minutes"] == 6
+
+def test_earliest_shortfall_initial():
+
+    decision = compute_replay_decision(0)
+
+    assert (
+        decision["original_service"][
+            "earliest_shortfall_minutes"
+        ] == 0
+    )
+
+
+def test_earliest_shortfall_at_risk():
+
+    decision = compute_replay_decision(1)
+
+    assert (
+        decision["original_service"][
+            "earliest_shortfall_minutes"
+        ] == 0
+    )
+
+    assert (
+        decision["original_service"][
+            "margin_minutes"
+        ] == -4
+    )
+
+
+def test_earliest_shortfall_likely_miss():
+
+    decision = compute_replay_decision(3)
+
+    assert (
+        decision["original_service"][
+            "earliest_shortfall_minutes"
+        ] == 2
+    )
+
+    assert (
+        decision["original_service"][
+            "margin_minutes"
+        ] == -12
+    )
