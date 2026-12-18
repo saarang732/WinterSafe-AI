@@ -8,6 +8,124 @@ from backend.replay import (
     replay_observations,
 )
 
+from backend.replay import (
+    compute_replay_decision,
+    latest_observations,
+)
+
+
+def test_computational_replay_statuses():
+
+    previous = None
+
+    statuses = []
+
+    for index in range(4):
+
+        decision = compute_replay_decision(
+            index,
+            previous,
+        )
+
+        statuses.append(decision["status"])
+
+        previous = decision
+
+    assert statuses == [
+        "on_track",
+        "at_risk",
+        "at_risk",
+        "likely_miss",
+    ]
+
+
+def test_computational_replay_margins():
+
+    margins = []
+
+    for index in range(4):
+
+        decision = compute_replay_decision(
+            index
+        )
+
+        margins.append(
+            decision["original_service"][
+                "margin_minutes"
+            ]
+        )
+
+    assert margins == [4, -4, -4, -12]
+
+
+def test_computational_replay_backups():
+
+    backups = []
+
+    for index in range(4):
+
+        decision = compute_replay_decision(
+            index
+        )
+
+        candidate = decision[
+            "recommended_candidate"
+        ]
+
+        backups.append(
+            candidate["service_code"]
+            if candidate
+            else None
+        )
+
+    assert backups == [
+        None,
+        "WS-218",
+        "WS-218",
+        "WS-242",
+    ]
+
+
+def test_latest_replay_observation():
+
+    observations = replay_observations(3)
+
+    latest = latest_observations(
+        observations,
+        "2026-12-20T17:49:00+05:30",
+        "DEMO_JCT",
+    )
+
+    inbound = latest[
+        "2026-12-20:WS-101"
+    ]
+
+    assert inbound["platform"] == "8"
+
+    assert inbound["observation_id"] == (
+        "obs_demo_02"
+    )
+
+
+def test_future_replay_observation_excluded():
+
+    observations = replay_observations(3)
+
+    latest = latest_observations(
+        observations,
+        "2026-12-20T17:47:00+05:30",
+        "DEMO_JCT",
+    )
+
+    inbound = latest[
+        "2026-12-20:WS-101"
+    ]
+
+    assert inbound["platform"] == "2"
+
+    assert inbound["observation_id"] == (
+        "obs_demo_01"
+    )
 
 def evaluate_checkpoint(index, previous=None):
     trip = REPLAY["trip_input"]

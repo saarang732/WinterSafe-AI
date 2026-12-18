@@ -1,5 +1,6 @@
 from __future__ import annotations
-
+from datetime import datetime
+from .decision_builder import build_decision
 import json
 from copy import deepcopy
 from pathlib import Path
@@ -47,6 +48,51 @@ def replay_observations(step_index: int) -> list[dict[str, Any]]:
     by_id = {item["observation_id"]: item for item in REPLAY["observations"]}
     return [deepcopy(by_id[item_id]) for item_id in checkpoint["active_observation_ids"]]
 
+def latest_observations(
+    observations,
+    evaluated_at,
+    station_id,
+):
+    """
+    Select the latest valid observation for each
+    train at the interchange station.
+    """
+
+    if isinstance(evaluated_at, str):
+        evaluated_at = datetime.fromisoformat(
+            evaluated_at
+        )
+
+    latest_by_run = {}
+
+    for obs in observations:
+
+        if obs["stop_id"] != station_id:
+            continue
+
+        observed_at = datetime.fromisoformat(
+            obs["observed_at"]
+        )
+
+        if observed_at > evaluated_at:
+            continue
+
+        run_id = obs["run_id"]
+
+        previous = latest_by_run.get(run_id)
+
+        if previous is None:
+            latest_by_run[run_id] = obs
+            continue
+
+        previous_time = datetime.fromisoformat(
+            previous["observed_at"]
+        )
+
+        if observed_at > previous_time:
+            latest_by_run[run_id] = obs
+
+    return latest_by_run
 
 def replay_replacement(trip_id: str, step_index: int) -> tuple[dict[str, Any], dict[str, Any]]:
     state = deepcopy(REPLAY["checkpoints"][step_index])
@@ -71,3 +117,89 @@ def replay_replacement(trip_id: str, step_index: int) -> tuple[dict[str, Any], d
         "synthetic_clock": state["evaluated_at"],
     }
     return body, state
+
+def compute_replay_decision(
+    step_index,
+    previous_decision=None,
+    trip_input=None,
+):
+    """
+    Compute a replay decision directly from
+    timetable and observation fixtures.
+
+    Does not read predefined mathematical
+    decisions from mock API responses.
+    """
+
+    trip = (
+        trip_input
+        if trip_input is not None
+        else REPLAY["trip_input"]
+    )
+
+    checkpoint = REPLAY["checkpoints"][
+        step_index
+    ]
+
+    evaluated_at = datetime.fromisoformat(
+        checkpoint["evaluated_at"]
+    )
+
+    observations = replay_observations(
+        step_index
+    )
+
+    latest = latest_observations(
+        observations,
+        evaluated_at,
+        trip["interchange_station_id"],
+    )
+
+    inbound_obs = latest.get(
+        trip["inbound_run_id"]
+    )
+
+    onward_obs = {
+        run_id: obs
+        for run_id, obs in latest.items()
+        if run_id != trip["inbound_run_id"]
+    }
+
+    inbound_service = next(
+        service
+        for service in TIMETABLE[
+            "inbound_services"
+        ]
+        if service["run_id"]
+        == trip["inbound_run_id"]
+    )
+
+    decision = build_decision(
+        evaluated_at=evaluated_at,
+
+        inbound_obs=inbound_obs,
+
+        inbound_service=inbound_service,
+
+        onward_services=TIMETABLE[
+            "onward_services"
+        ],
+
+        onward_obs_by_run=onward_obs,
+
+        original_run_id=trip[
+            "onward_run_id"
+        ],
+
+        station_id=trip[
+            "interchange_station_id"
+        ],
+
+        transfer_preference=trip[
+            "transfer_preference"
+        ],
+
+        previous_decision=previous_decision,
+    )
+
+    return decision
