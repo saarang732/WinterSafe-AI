@@ -1,101 +1,759 @@
-# WinterSafe AI · Fog Mode
+# WinterSafe AI | Fog Mode
 
-**A train-transfer assistant that tells a rider when they need to arrive, which backup is still reachable, and when that backup stops being a good plan.**
+**Know when to arrive. Know which train you can still catch.
+Know when your backup plan stops working.**
 
-> **Synthetic Data Disclosure:** The reference corridor (`Demo Junction`), train runs (`WS-101`, `WS-212`, `WS-218`, `WS-242`), timetable, disruption replay, and benchmark cases in `fixtures/v1/` are **synthetic** (dated `2026-12-20` IST). Every API response also carries `"is_synthetic": true`.
+![Python](https://img.shields.io/badge/Python-3.12%2B-blue)
+![AWS](https://img.shields.io/badge/AWS-Serverless-orange)
+![Tests](https://img.shields.io/badge/Automated%20Tests-116%20Passed-brightgreen)
+![HTTP Checks](https://img.shields.io/badge/HTTP%20Checks-67%20Passed-brightgreen)
+![License](https://img.shields.io/badge/License-MIT-blue)
+![Data](https://img.shields.io/badge/Dataset-Synthetic-yellow)
 
----
-
-## Core Idea
-
-During winter fog, a rider already on their first train does not just need raw arrival ETAs—they need to know whether they can physically cross platforms and board before an onward train departs:
-
-- **Rider-specific arrival cut-off (`Dₗ − Tᵤ`):** Turns each onward departure into a concrete *"arrive at the junction by HH:MM"* deadline using platform-pair transfer bands (including boarding allowance) and optional extra walking time (`+5 min` on both ends).
-- **Silence changes the decision visibly:** Observations older than `10 min` widen the conservative ETA bound by `+8 min`; observations older than `25 min` mark status unavailable rather than fabricating certainty.
-- **Explicit backup withdrawal:** When a new ETA and platform change eat a backup's margin (e.g., `18:18` dropping from `+2 min` to `-6 min`), WinterSafe withdraws it, switches to `18:42`, and explains the exact shift (`+2 min` ETA + `+6 min` crossing).
+Built by **Team Prahar** for WeMakeDevs x AWS Winter Hacks 2026.
 
 ---
 
-## Repository Layout
+## Overview
+
+Winter fog can disrupt railway journeys, leaving passengers
+uncertain about whether they can catch their connecting trains.
+
+A traditional arrival estimate does not answer several
+important questions:
+
+- Can I physically reach my connecting train before departure?
+- What is the latest time I need to arrive at the junction?
+- How does a platform change affect my connection?
+- Which alternative train is still reachable?
+- What happens when railway updates stop arriving?
+- When should I abandon my previous backup plan?
+
+**WinterSafe AI transforms uncertain railway timing information
+into actionable passenger decisions.**
+
+Instead of relying on a single estimated arrival time,
+WinterSafe considers arrival uncertainty, observation freshness,
+platform-dependent transfer durations and passenger walking
+preferences to calculate connection feasibility.
+
+> **Synthetic Data Disclosure:** All station names, train runs,
+> timetables, disruption observations and benchmark scenarios
+> used in this prototype are synthetic. The demonstration
+> corridor is dated December 20, 2026 (IST). Trip decision
+> responses explicitly identify the synthetic dataset.
+
+---
+
+## Key Features
+
+| Feature | Description |
+|---|---|
+| Interval-based reasoning | Evaluates arrival, transfer and departure uncertainty instead of relying on a single ETA. |
+| Personalized arrival cutoff | Calculates the latest conservative arrival time for an onward connection. |
+| Staleness-aware decisions | Increases uncertainty when observations become outdated. |
+| Platform-aware transfers | Accounts for different platform crossing durations. |
+| Extra walking time | Supports passengers who need additional transfer time. |
+| Dynamic backup selection | Recommends the earliest timing-feasible alternative within the supported corridor. |
+| Explainable backup withdrawal | Explains exactly why a previously recommended backup is no longer suitable. |
+| Manual observations | Allows new ETA and platform observations to update decisions. |
+| Deterministic replay | Reproduces a complete fog-disruption scenario. |
+| Scheduled monitoring | AWS infrastructure and monitoring implementation designed for proactive passenger alerts. |
+
+---
+
+## Benchmark Results
+
+WinterSafe was evaluated against a simplified point-ETA
+baseline using a fixed 10-minute transfer duration.
+
+The synthetic benchmark contains:
+
+- **14 independently labeled scenarios**
+- **36 decision evaluations**
+- **10 missed or cancelled original connections**
+- **4 successfully caught original connections**
+
+| Metric | WinterSafe AI | Point-ETA Baseline |
+|---|---:|---:|
+| Timely warnings | **10/10** | 2/10 |
+| Timely warning rate | **100%** | 20% |
+| Workable backups | **10/10** | 6/10 |
+| Workable backup rate | **100%** | 60% |
+| Unnecessary final warnings | 1/4 | 0/4 |
+| Conservative backup choices | 3/10 | 0/10 |
+
+![Benchmark comparison](docs/assets/benchmark_performance.png)
+
+### Results
+
+Within the synthetic benchmark, WinterSafe achieved:
+
+- An 80-percentage-point improvement in timely warning rate.
+- A 40-percentage-point improvement in workable backup rate.
+- Zero mismatches between production and reference decisions
+  across all 36 evaluations.
+
+### Trade-offs
+
+WinterSafe deliberately prioritizes conservative connection
+feasibility.
+
+This resulted in one unnecessary final warning among four
+caught connections and three conservative backup choices
+among ten disrupted connections.
+
+![Benchmark trade-offs](docs/assets/benchmark_tradeoffs.png)
+
+These results are synthetic replay measurements, not
+real-world railway prediction accuracy.
+
+Read the complete [Technical Evaluation](docs/evaluation.md)
+for methodology, results, trade-offs and reproducibility.
+
+---
+
+## Demonstration: A Fog-Disrupted Journey
+
+A passenger traveling on inbound train WS-101 needs to
+transfer at Demo Junction.
+
+### Available onward services
+
+| Train | Departure | Role |
+|---|---|---|
+| WS-212 | 18:12 | Original connection |
+| WS-218 | 18:18 | First backup |
+| WS-242 | 18:42 | Later backup |
+
+All times are in IST.
+
+### Checkpoint 1: 17:35 - On Track
+
+The inbound train is expected to arrive between
+17:48 and 17:52 at Platform 2.
+
+- Transfer duration: 12-16 minutes.
+- Boarding-ready window: 18:00-18:08.
+- Original departure: 18:12.
+- Personalized arrival cutoff: 17:56.
+- Conservative connection margin: +4 minutes.
+
+The original connection remains feasible under the
+estimated timing bounds.
+
+### Checkpoint 2: 17:46 - At Risk
+
+No new observation has arrived for 11 minutes.
+
+WinterSafe widens the upper ETA bound by eight minutes.
+
+- Effective arrival interval: 17:48-18:00.
+- Boarding-ready window: 18:00-18:16.
+- Original connection margin: -4 minutes.
+- Recommended backup: WS-218 at 18:18.
+- Backup margin: +2 minutes.
+
+The original connection is now at risk even though
+the raw ETA observation has not changed.
+
+### Checkpoint 3: 17:47 - Persistent Risk
+
+A second consecutive risk evaluation confirms
+continued uncertainty.
+
+WS-218 remains timing-feasible with a two-minute
+conservative margin.
+
+The planned monitoring policy issues a heads-up
+after consecutive qualifying risk checks.
+
+### Checkpoint 4: 17:49 - Backup Withdrawal
+
+A fresh observation changes the estimated arrival
+to 17:56-18:02 and the inbound platform to Platform 8.
+
+- Transfer duration increases to 18-22 minutes.
+- Boarding-ready window becomes 18:14-18:24.
+- Original connection margin becomes -12 minutes.
+- WS-218 margin becomes -6 minutes.
+- WS-242 becomes the recommended replacement.
+- Replacement margin: +18 minutes.
+- Replacement arrival cutoff: 18:20.
+
+![Connection margin timeline](docs/assets/connection_margin.png)
+
+---
+
+## Explainable Backup Withdrawal
+
+WinterSafe does not simply replace one train
+recommendation with another.
+
+It explains the change using the underlying
+decision components.
+
+| Component | Margin impact |
+|---|---:|
+| Previous WS-218 margin | +2 min |
+| Later estimated arrival | -2 min |
+| Longer platform transfer | -6 min |
+| Updated WS-218 margin | -6 min |
+| Replacement WS-242 margin | +18 min |
+
+![Backup withdrawal](docs/assets/backup_withdrawal.png)
+
+The passenger can understand that the latest estimated
+arrival moved two minutes later and the longest estimated
+transfer increased by six minutes.
+
+Together, these changes removed eight minutes from
+the previous backup's conservative margin.
+
+WinterSafe withdraws the earlier backup and recommends
+a later timing-feasible alternative.
+
+Ticket and seat availability are not verified.
+
+---
+
+## Decision Engine
+
+### 1. Interval-Based Reasoning
+
+Let:
+
+- `A_min`, `A_max`: Estimated arrival interval.
+- `T_min`, `T_max`: Estimated transfer interval.
+- `D_min`, `D_max`: Estimated departure interval.
+
+The passenger's boarding-ready interval is:
 
 ```text
-fixtures/v1/
-  timetable.json            # Synthetic Dec 20, 2026 IST corridor (WS-101, WS-212, WS-218, WS-242)
-  transfer_bands.json       # Platform-pair bands, freshness thresholds, and alert episode policy
-  demo_replay.json          # Deterministic 4-checkpoint replay (17:35 -> 17:46 -> 17:47 -> 17:49)
-  expected_outcomes.json    # Machine-checked expected decisions and alert transitions
-  mock_api_responses.json   # Ready-to-import HTTP payloads for frontend & API integration
-  edge_cases.json           # 14 Section-7 edge cases (cut-off equality, stale bounds, cancellation, etc.)
-  benchmark_cases.json      # 14 independently labeled synthetic cases vs 10m point-ETA baseline
-docs/
-  api-contract.md           # Frozen v1 API schema, enums, DynamoDB rules, and edge-case spec
-  data-source-decision.md   # Evaluation of NTES/CRIS vs synthetic fixture + manual feed
-  aws-setup-and-runbook.md  # SAM ScheduleV2, DynamoDB conditional writes, SNS, CloudWatch runbook
-  submission-checklist.md   # Dec 20 smoke test, disclosures, and 2:45 demo video shot list
-scripts/
-  validate_fixtures.py      # Zero-dependency validator, interval cross-check, and benchmark runner
-  smoke_test_aws.py         # Deployed API Gateway smoke test for Dec 20 verification
-tests/
-  test_fixtures.py          # Fixture, replay, edge-case, and benchmark tests
-  test_backend.py           # API, replay, bearer-auth, and monitor unit tests
-backend/                    # API handlers, monitor Lambda, DynamoDB store, and replay adapters
-web/                        # Mobile-first React + Vite frontend (Naitik)
-template.yaml               # SAM infrastructure for API Gateway, Lambda, DynamoDB, SNS, and EventBridge
+R_min = A_min + T_min
+R_max = A_max + T_max
+```
+
+The conservative connection margin is:
+
+```text
+Margin = D_min - R_max
+```
+
+The personalized arrival cutoff is:
+
+```text
+Arrival cutoff = D_min - T_max
+```
+
+### Connection Classification
+
+| Status | Condition |
+|---|---|
+| ON_TRACK | Latest readiness is no later than earliest departure. |
+| AT_RISK | Timing intervals overlap or available evidence does not justify a stronger classification. |
+| LIKELY_MISS | Earliest readiness exceeds latest departure, with credible timing evidence. |
+| STATUS_UNAVAILABLE | Insufficient credible timing information. |
+
+Cancellation and actual departure states receive
+separate handling.
+
+![Passenger readiness intervals](docs/assets/readiness_windows.png)
+
+### 2. Observation Freshness
+
+| Observation age | Treatment |
+|---|---|
+| 0-10 minutes | Fresh observation |
+| More than 10, up to 25 minutes | Widen upper ETA bound by 8 minutes |
+| More than 25 minutes | Status unavailable |
+
+The widening is applied once to the raw observation,
+rather than repeatedly accumulating uncertainty
+at every monitoring checkpoint.
+
+### 3. Transfer Estimation
+
+| Platform relationship | Transfer duration |
+|---|---:|
+| Same platform | 6-9 min |
+| Nearby platforms | 12-16 min |
+| Longer crossing | 18-22 min |
+| Unknown platform | 16-24 min |
+
+Extra walking time adds five minutes to both
+transfer bounds.
+
+Transfer durations include a boarding allowance.
+
+### 4. Backup Selection
+
+The decision engine:
+
+1. Filters services by the supported interchange and destination.
+2. Excludes the original connection.
+3. Excludes cancelled and elapsed services.
+4. Recalculates transfer feasibility for each candidate.
+5. Selects the earliest candidate satisfying conservative
+   timing feasibility.
+6. Re-evaluates previous recommendations when observations change.
+7. Explains backup withdrawal and replacement decisions.
+
+If credible timing information is unavailable,
+the system avoids presenting an unverified candidate
+as a confirmed feasible connection.
+
+For implementation details, see the
+[Decision Engine Documentation](docs/decision-engine.md).
+
+---
+
+## System Architecture
+
+The target AWS deployment uses a serverless architecture.
+
+```mermaid
+flowchart TD
+    U[Passenger] --> F[React and Vite Frontend]
+    F --> A[Amazon API Gateway]
+    A --> L[AWS Lambda API Handler]
+    L --> B[Shared Decision Builder]
+    B --> E[WinterSafe Decision Engine]
+
+    E --> FR[Freshness Analysis]
+    E --> TR[Transfer Estimation]
+    E --> BS[Backup Selection]
+
+    L <--> D[(Amazon DynamoDB)]
+
+    S[Amazon EventBridge Scheduler] --> M[Monitoring Lambda]
+    M <--> D
+    M --> B
+    M --> N[Amazon SNS]
+    N --> P[Passenger Email]
+
+    L --> C[Amazon CloudWatch]
+    M --> C
+```
+
+### AWS Service Responsibilities
+
+| Service | Purpose |
+|---|---|
+| AWS Amplify | Target hosting platform for the React frontend. |
+| Amazon API Gateway | HTTP API endpoints. |
+| AWS Lambda | Trip processing, decision evaluation and monitoring. |
+| Amazon DynamoDB | Trip state, observation snapshots and alert records. |
+| Amazon EventBridge Scheduler | Periodic monitoring invocations. |
+| Amazon SNS | Passenger email notifications. |
+| Amazon CloudWatch | Structured logs and event correlation. |
+| AWS SAM | Infrastructure definition and deployment. |
+
+### Deployment Status
+
+The Python backend, decision engine, local HTTP API,
+storage adapters and AWS infrastructure template are
+implemented in the repository.
+
+Frontend integration, live AWS deployment and real
+SNS email delivery require final integration verification.
+
+The architecture above represents the target deployment,
+not a claim that every cloud component has already been
+deployed and verified.
+
+---
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Decision engine | Python |
+| API implementation | Python Lambda handlers |
+| Frontend | React, Vite (target integration) |
+| Cloud infrastructure | AWS SAM |
+| Database | Amazon DynamoDB |
+| Scheduling | Amazon EventBridge Scheduler |
+| Notifications | Amazon SNS |
+| Monitoring | Amazon CloudWatch |
+| Local storage | In-memory store |
+| Testing | Pytest, unittest |
+| Visualization | Matplotlib, NumPy |
+| Version control | Git, GitHub |
+
+The decision engine is deterministic and heuristic-based.
+It does not require a trained machine-learning model
+or an external generative AI service at runtime.
+
+---
+
+## Repository Structure
+
+```text
+WinterSafe-AI/
+|
+|-- backend/
+|   |-- app.py
+|   |-- decision_engine.py
+|   |-- decision_builder.py
+|   |-- monitor.py
+|   |-- replay.py
+|   |-- store.py
+|
+|-- fixtures/
+|   `-- v1/
+|       |-- timetable.json
+|       |-- transfer_bands.json
+|       |-- demo_replay.json
+|       |-- expected_outcomes.json
+|       |-- mock_api_responses.json
+|       |-- edge_cases.json
+|       `-- benchmark_cases.json
+|
+|-- scripts/
+|   |-- local_api_server.py
+|   |-- acceptance_test.py
+|   |-- smoke_test_aws.py
+|   |-- validate_fixtures.py
+|   |-- benchmark_production.py
+|   `-- generate_benchmark_charts.py
+|
+|-- tests/
+|   |-- test_backend.py
+|   |-- test_decision_engine.py
+|   |-- test_decision_builder.py
+|   |-- test_engine_hardening.py
+|   |-- test_fixtures.py
+|   |-- test_manual_integration.py
+|   |-- test_replay_integration.py
+|   `-- test_production_benchmark.py
+|
+|-- docs/
+|   |-- assets/
+|   |-- api-contract.md
+|   |-- decision-engine.md
+|   |-- evaluation.md
+|   |-- benchmark-results.json
+|   |-- data-source-decision.md
+|   |-- aws-setup-and-runbook.md
+|   `-- submission-checklist.md
+|
+|-- template.yaml
+|-- README.md
+`-- LICENSE
 ```
 
 ---
 
-## Quickstart: Verify Fixtures & Run Synthetic Benchmark
+## Getting Started
 
-Requires Python 3.12+ (standard library only):
+### Prerequisites
 
-```bash
-python3 -m unittest discover -s tests -v
-python3 scripts/validate_fixtures.py --print-benchmark
-```
+- Python 3.12 or newer.
+- Git.
+- Python virtual environment.
+- AWS credentials and SAM CLI only for cloud deployment.
 
-## Backend Implementation Status
+The local decision engine and HTTP API do not require
+AWS credentials.
 
-The local Python backend implementation is complete for the frozen synthetic replay and API contract:
-
-- API Gateway HTTP handler for trip creation, retrieval, replay advance, and rider observations
-- Bearer-token authentication with the token hash stored in DynamoDB
-- DynamoDB snapshot storage with conditional monotonicity checks
-- Replay and manual-observation decision payloads
-- EventBridge 1-minute monitor for `operator_replay` trips
-- SNS claim-before-publish handling and delivery-state updates
-- CloudWatch structured JSON logging for event correlation
-- SAM template for API Gateway, Lambda, DynamoDB, SNS, EventBridge Scheduler, IAM, CORS, and outputs
-
-AWS deployment is not complete until an AWS account and SAM CLI are available and `sam build && sam deploy --guided` succeeds.
-
-Run the complete local test suite with:
+### 1. Clone the Repository
 
 ```bash
-python3 -m unittest discover -s tests -v
-python3 -m compileall -q backend scripts tests
+git clone https://github.com/saarang732/WinterSafe-AI.git
+cd WinterSafe-AI
 ```
 
-### Synthetic Replay Benchmark Summary (14 Scripted Cases)
+### 2. Create a Virtual Environment
 
-*Labeled replay results against scripted actual arrivals, platform walks, and departures:*
+```bash
+python -m venv .venv
+```
 
-| System | Timely Warnings (of 10 disrupted) | Unnecessary Warnings (of 4 caught) | Workable Backups (of 10 disrupted) | Conservative Skips |
-| --- | --- | --- | --- | --- |
-| **WinterSafe (Interval + Staleness + Platform)** | **10 / 10** | 1 / 4 | **10 / 10** | 3 |
-| **Baseline (Point ETA + Fixed 10m Walk)** | 2 / 10 | 0 / 4 | 6 / 10 | 0 |
+Windows PowerShell:
 
-Trade-offs observed in the synthetic replay: WinterSafe produced 1 early heads-up on a 13-minute telemetry pause where the train still arrived on time, and in 3 disrupted cases selected a later guaranteed train (`18:42`) over `18:18` because the conservative upper bound exceeded `18:18` even though the scripted rider's faster walk could have caught it.
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Linux or macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Development Dependencies
+
+```bash
+python -m pip install pytest boto3 matplotlib
+```
+
+### 4. Run Automated Tests
+
+```bash
+python -m pytest tests/ -q
+```
+
+Verified local result at the evaluation checkpoint:
+
+```text
+116 passed
+```
+
+### 5. Start the Local HTTP API
+
+```bash
+python -m scripts.local_api_server
+```
+
+Default API address:
+
+```text
+http://127.0.0.1:8000
+```
+
+The local server uses the production API handler with
+an in-memory storage adapter.
+
+Data is not retained after the local server stops.
+
+### 6. Run HTTP Acceptance Tests
+
+Open a second terminal with the virtual environment active.
+
+```bash
+python scripts/acceptance_test.py
+```
+
+Verified local result:
+
+```text
+Passed: 67
+Failed: 0
+Total:  67
+
+[PASS] All HTTP acceptance checks passed.
+```
+
+### 7. Run Replay and Manual Smoke Tests
+
+```bash
+python scripts/smoke_test_aws.py --base-url http://127.0.0.1:8000 --mode replay
+```
+
+```bash
+python scripts/smoke_test_aws.py --base-url http://127.0.0.1:8000 --mode manual
+```
 
 ---
 
-## Team Ownership
+## API Overview
 
-- **Arnav:** Versioned timetable/replay fixtures, frozen contract, expected outcomes, edge-case & benchmark datasets, data-source decision, AWS setup notes, Dec 20 smoke test & submission coordination.
-- **Saarang:** Pure Python decision engine (`backend/`), candidate re-evaluation, explanation generation, and engine unit tests.
-- **Neev:** API Gateway + Lambda + DynamoDB + EventBridge Scheduler (`ScheduleV2`) + SNS + CloudWatch implementation and deployment.
-- **Naitik:** Mobile-first React + Vite UI (`web/`) on AWS Amplify + final demo video.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/trips` | Create a passenger trip. |
+| GET | `/trips/{trip_id}` | Retrieve the current trip decision. |
+| POST | `/trips/{trip_id}/updates` | Submit a new observation. |
+| POST | `/trips/{trip_id}/replay/advance` | Advance the deterministic replay. |
+
+Trip-specific endpoints require bearer-token authorization.
+
+The API supports:
+
+- `replay`: Deterministic passenger demonstration.
+- `manual`: Rider-provided observations.
+- `operator_replay`: Scheduled monitoring demonstration.
+
+The complete request and response schema is documented
+in the [API Contract](docs/api-contract.md).
+
+---
+
+## Reproduce the Benchmark
+
+Run the fixture validator:
+
+```bash
+python scripts/validate_fixtures.py
+```
+
+Run the production benchmark:
+
+```bash
+python scripts/benchmark_production.py
+```
+
+Generate the evaluation charts:
+
+```bash
+python scripts/generate_benchmark_charts.py
+```
+
+Benchmark results are available in:
+
+```text
+docs/benchmark-results.json
+```
+
+Generated charts are available in:
+
+```text
+docs/assets/
+```
+
+---
+
+## Testing and Verification
+
+| Verification | Recorded result |
+|---|---:|
+| Automated tests | 116/116 passed |
+| Local HTTP acceptance checks | 67/67 passed |
+| Reference edge cases | 14/14 passed |
+| Production/reference evaluations | 36/36 matched |
+| Benchmark mismatches | 0 |
+| Replay smoke test | Passed |
+| Manual smoke test | Passed |
+| Python compilation | Passed |
+
+The test suite covers:
+
+- Connection status classification.
+- Observation freshness boundaries.
+- Transfer duration calculation.
+- Extra walking time preferences.
+- Backup selection and withdrawal.
+- Cancellation and actual arrival handling.
+- Duplicate and out-of-order observations.
+- Replay progression.
+- Manual observation integration.
+- API authentication and validation.
+- Local decision retrieval.
+- Production/reference benchmark consistency.
+
+These results establish implementation consistency
+for the tested scenarios.
+
+Live cloud verification is a separate requirement.
+
+---
+
+## AWS Deployment
+
+The repository includes an AWS SAM infrastructure
+template for the backend.
+
+With valid AWS credentials and AWS SAM CLI configured:
+
+```bash
+sam build
+sam deploy --guided
+```
+
+Refer to the
+[AWS Setup and Runbook](docs/aws-setup-and-runbook.md)
+for configuration, deployment parameters, notification
+setup and operational verification.
+
+After deployment, execute:
+
+```bash
+python scripts/acceptance_test.py --base-url "<API_GATEWAY_URL>"
+```
+
+```bash
+python scripts/smoke_test_aws.py --base-url "<API_GATEWAY_URL>" --mode replay
+```
+
+Before claiming successful cloud integration, verify:
+
+- API Gateway endpoint availability.
+- DynamoDB trip and observation storage.
+- Scheduled monitoring invocations.
+- Confirmed SNS email subscription.
+- Actual notification delivery.
+- Duplicate notification prevention.
+- CloudWatch event correlation.
+- Frontend connectivity.
+
+Never commit AWS credentials, trip tokens,
+environment secrets or private notification addresses.
+
+---
+
+## Limitations
+
+WinterSafe is a focused hackathon prototype.
+
+- The railway corridor and observations are synthetic.
+- The benchmark contains a limited number of scenarios.
+- Transfer durations and freshness thresholds are heuristics.
+- Timing intervals are not calibrated probability distributions.
+- Live railway data integration is outside the current scope.
+- Conservative decisions may produce unnecessary warnings.
+- Some passengers may be able to catch earlier trains
+  than the conservative recommendation suggests.
+- Ticket and seat availability are not verified.
+- Timing feasibility does not guarantee successful boarding.
+- The prototype focuses on one interchange rather than
+  nationwide multi-leg route optimization.
+
+Future real-world evaluation would require actual
+railway observations, measured station transfer durations
+and calibration of uncertainty thresholds.
+
+---
+
+## Documentation
+
+| Document | Description |
+|---|---|
+| [Technical Evaluation](docs/evaluation.md) | Benchmark methodology, results and limitations. |
+| [Decision Engine](docs/decision-engine.md) | Algorithm design, interfaces and implementation. |
+| [API Contract](docs/api-contract.md) | Request and response schemas. |
+| [Data Source Decision](docs/data-source-decision.md) | Railway data source evaluation and prototype scope. |
+| [AWS Setup](docs/aws-setup-and-runbook.md) | Infrastructure and deployment runbook. |
+| [Submission Checklist](docs/submission-checklist.md) | Final verification and demonstration plan. |
+
+---
+
+## Team Prahar
+
+| Team Member | Contributions |
+|---|---|
+| Saarang Agarwal | Decision engine, interval algorithms, freshness analysis, candidate re-evaluation, explanation generation, shared decision builder, API integration, algorithm hardening, production benchmark, HTTP acceptance testing and technical evaluation. |
+| Neev Rathod | Backend API, DynamoDB storage, AWS Lambda, EventBridge Scheduler, SNS notifications, CloudWatch and cloud deployment. |
+| Naitik | Mobile-first React and Vite frontend, passenger experience, frontend integration and demonstration video. |
+| Arnav | Versioned fixtures, synthetic timetable, replay scenarios, API contract, reference outcomes, benchmark datasets, AWS setup documentation and submission coordination. |
+
+---
+
+## Data, Credits and AI Tooling
+
+All demonstration data is synthetic and is maintained
+under `fixtures/v1/`.
+
+Indian Railways NTES and CRIS were considered as
+reference context during data-source evaluation.
+The prototype does not claim an official railway
+data integration or affiliation.
+
+ChatGPT was used as an AI-assisted development tool
+for algorithm development, debugging, testing and
+documentation.
+
+Additional AI development tools used by team members
+should be disclosed in the final submission.
+
+---
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+This project is released under the MIT License.
+
+See [LICENSE](LICENSE) for details.
+
+---
+
+**WinterSafe AI - Turning uncertain railway timings
+into actionable passenger decisions.**
