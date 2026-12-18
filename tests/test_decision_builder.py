@@ -1,0 +1,169 @@
+from datetime import datetime
+
+from backend.decision_builder import build_decision
+
+from backend.replay import (
+    TIMETABLE,
+    REPLAY,
+    replay_observations,
+)
+
+
+def evaluate_checkpoint(index, previous=None):
+    trip = REPLAY["trip_input"]
+
+    checkpoint = REPLAY["checkpoints"][index]
+
+    observations = replay_observations(index)
+
+    latest_by_run = {}
+
+    for obs in observations:
+        run_id = obs["run_id"]
+
+        if run_id not in latest_by_run:
+            latest_by_run[run_id] = obs
+            continue
+
+        current_time = datetime.fromisoformat(
+            obs["observed_at"]
+        )
+
+        previous_time = datetime.fromisoformat(
+            latest_by_run[run_id]["observed_at"]
+        )
+
+        if current_time > previous_time:
+            latest_by_run[run_id] = obs
+
+    inbound_obs = latest_by_run.get(
+        trip["inbound_run_id"]
+    )
+
+    onward_obs = {
+        run_id: obs
+        for run_id, obs in latest_by_run.items()
+        if run_id != trip["inbound_run_id"]
+    }
+
+    inbound_service = next(
+        service
+        for service in TIMETABLE["inbound_services"]
+        if service["run_id"] == trip["inbound_run_id"]
+    )
+
+    return build_decision(
+        evaluated_at=datetime.fromisoformat(
+            checkpoint["evaluated_at"]
+        ),
+        inbound_obs=inbound_obs,
+        inbound_service=inbound_service,
+        onward_services=TIMETABLE["onward_services"],
+        onward_obs_by_run=onward_obs,
+        original_run_id=trip["onward_run_id"],
+        station_id=trip["interchange_station_id"],
+        transfer_preference=trip["transfer_preference"],
+        previous_decision=previous,
+    )
+
+
+def test_builder_initial_checkpoint():
+    decision = evaluate_checkpoint(0)
+
+    assert decision["status"] == "on_track"
+
+    assert (
+        decision["original_service"]["margin_minutes"]
+        == 4
+    )
+
+    assert decision["recommended_candidate"] is None
+
+
+def test_builder_stale_checkpoint():
+    decision = evaluate_checkpoint(1)
+
+    assert decision["status"] == "at_risk"
+
+    assert (
+        decision["freshness"]["widening_applied_minutes"]
+        == 8
+    )
+
+    assert (
+        decision["recommended_candidate"]["service_code"]
+        == "WS-218"
+    )
+
+    assert (
+        decision["recommended_candidate"]["margin_minutes"]
+        == 2
+    )
+
+
+def test_builder_effective_eta():
+    decision = evaluate_checkpoint(1)
+
+    raw = decision["inbound"]["eta_raw"]
+
+    effective = decision["inbound"]["eta_effective"]
+
+    difference = (
+        datetime.fromisoformat(effective["latest"])
+        - datetime.fromisoformat(raw["latest"])
+    )
+
+    assert difference.total_seconds() == 480
+
+
+def test_builder_second_risk_checkpoint():
+    previous = evaluate_checkpoint(1)
+
+    decision = evaluate_checkpoint(2, previous)
+
+    assert decision["status"] == "at_risk"
+
+    assert decision["withdrawn_candidate"] is None
+
+
+def test_builder_final_checkpoint():
+    previous = evaluate_checkpoint(2)
+
+    decision = evaluate_checkpoint(3, previous)
+
+    assert decision["status"] == "likely_miss"
+
+    assert (
+        decision["original_service"]["margin_minutes"]
+        == -12
+    )
+
+    assert (
+        decision["recommended_candidate"]["service_code"]
+        == "WS-242"
+    )
+
+    assert (
+        decision["recommended_candidate"]["margin_minutes"]
+        == 18
+    )
+
+
+def test_builder_dynamic_withdrawal():
+    previous = evaluate_checkpoint(2)
+
+    decision = evaluate_checkpoint(3, previous)
+
+    withdrawal = decision["withdrawn_candidate"]
+
+    assert withdrawal is not None
+
+    assert withdrawal["previous_margin_minutes"] == 2
+
+    assert withdrawal["current_margin_minutes"] == -6
+
+    assert withdrawal["margin_lost_minutes"] == 8
+
+    assert withdrawal["eta_change_minutes"] == 2
+
+    assert withdrawal["transfer_change_minutes"] == 6
