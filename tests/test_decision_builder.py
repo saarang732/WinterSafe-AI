@@ -340,3 +340,150 @@ def test_earliest_shortfall_likely_miss():
             "margin_minutes"
         ] == -12
     )
+
+def test_candidate_destination_arrival():
+
+    decision = compute_replay_decision(3)
+
+    candidate = decision["recommended_candidate"]
+
+    assert candidate[
+        "arrival_at_destination_scheduled"
+    ] == "2026-12-20T19:55:00+05:30"
+
+
+def test_withdrawal_frontend_contract():
+
+    previous = compute_replay_decision(2)
+
+    decision = compute_replay_decision(
+        3, previous
+    )
+
+    withdrawn = decision["withdrawn_candidate"]
+
+    assert withdrawn["run_id"] == (
+        "2026-12-20:WS-218"
+    )
+
+    assert withdrawn["service_code"] == "WS-218"
+
+    assert withdrawn["new_margin_minutes"] == -6
+
+    assert withdrawn["previous_margin_minutes"] == 2
+
+    assert withdrawn["margin_lost_minutes"] == 8
+
+
+def test_extra_time_preview_initial():
+
+    decision = compute_replay_decision(0)
+
+    preview = decision["extra_time_preview"]
+
+    assert preview[
+        "transfer_band_min_minutes"
+    ] == 17
+
+    assert preview[
+        "transfer_band_max_minutes"
+    ] == 21
+
+    assert preview["original_margin_minutes"] == -1
+
+    assert preview["recommended_margin_minutes"] == 5
+
+    assert preview["recommended_run_id"] == (
+        "2026-12-20:WS-218"
+    )
+
+
+def test_extra_time_preview_stale():
+
+    decision = compute_replay_decision(1)
+
+    preview = decision["extra_time_preview"]
+
+    assert preview["original_margin_minutes"] == -9
+
+    assert preview["recommended_margin_minutes"] == 21
+
+    assert preview["recommended_run_id"] == (
+        "2026-12-20:WS-242"
+    )
+
+
+def test_extra_time_preview_final():
+
+    decision = compute_replay_decision(3)
+
+    preview = decision["extra_time_preview"]
+
+    assert preview[
+        "transfer_band_min_minutes"
+    ] == 23
+
+    assert preview[
+        "transfer_band_max_minutes"
+    ] == 27
+
+    assert preview["original_margin_minutes"] == -17
+
+    assert preview["recommended_margin_minutes"] == 13
+
+
+def test_extra_time_preference_computed():
+
+    from backend.replay import REPLAY
+
+    trip = dict(REPLAY["trip_input"])
+
+    trip["transfer_preference"] = "extra_time"
+
+    decision = compute_replay_decision(
+        0,
+        trip_input=trip,
+    )
+
+    assert decision["status"] == "at_risk"
+
+    assert decision["original_service"][
+        "margin_minutes"
+    ] == -1
+
+    assert decision["extra_time_preview"] is None
+
+    assert decision["transfer_band"][
+        "extra_time_applied"
+    ] is True
+
+
+def test_builder_missing_observation():
+
+    from backend.replay import TIMETABLE, REPLAY
+    from backend.decision_builder import build_decision
+
+    trip = REPLAY["trip_input"]
+
+    decision = build_decision(
+        evaluated_at="2026-12-20T17:35:00+05:30",
+        inbound_obs=None,
+        inbound_service=TIMETABLE["inbound_services"][0],
+        onward_services=TIMETABLE["onward_services"],
+        onward_obs_by_run={},
+        original_run_id=trip["onward_run_id"],
+        station_id=trip["interchange_station_id"],
+        transfer_preference="standard",
+    )
+
+    assert decision["status"] == "status_unavailable"
+
+    assert decision["inbound"]["train_state"] == "unavailable"
+
+    assert decision["recommended_candidate"][
+        "is_provisional"
+    ] is True
+
+    assert decision["recommended_candidate"][
+        "margin_minutes"
+    ] is None

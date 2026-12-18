@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 from typing import Any
-from unittest import result
+
 
 from .decision_engine import (
     evaluate_trip,
@@ -347,7 +347,9 @@ def build_service_details(
     platform used for evaluating a service.
     """
 
-    stale_max_age = 25
+    stale_max_age = int(
+        bands_cfg["freshness_policy"]["stale_max_age_minutes"]
+    )
 
     (
         departure_earliest,
@@ -412,6 +414,9 @@ def build_candidate_response(
     )
 
     details.update({
+        "arrival_at_destination_scheduled": (
+            service.get("scheduled_arrival")
+        ),
         "transfer_band": build_transfer_band(
             candidate["transfer_category"],
             inbound_platform,
@@ -473,6 +478,56 @@ def compute_earliest_shortfall(
 
     return max(0, int(difference))
 
+def build_extra_time_preview(
+    evaluated_at,
+    inbound_obs,
+    onward_services,
+    onward_obs_by_run,
+    original_run_id,
+    station_id,
+    transfer_preference,
+    bands_cfg,
+):
+    if transfer_preference == "extra_time":
+        return None
+
+    preview = compute_decision(
+        evaluated_at=evaluated_at,
+        inbound_obs=inbound_obs,
+        onward_services=onward_services,
+        onward_obs_by_run=onward_obs_by_run,
+        original_run_id=original_run_id,
+        station_id=station_id,
+        transfer_preference="extra_time",
+        bands_cfg=bands_cfg,
+    )
+
+    return {
+        "transfer_band_min_minutes": (
+            preview.transfer_min
+        ),
+
+        "transfer_band_max_minutes": (
+            preview.transfer_max
+        ),
+
+        "original_arrival_cutoff": iso(
+            preview.arrival_cutoff
+        ),
+
+        "original_margin_minutes": (
+            preview.margin_minutes
+        ),
+
+        "recommended_run_id": (
+            preview.recommended_run_id
+        ),
+
+        "recommended_margin_minutes": (
+            preview.recommended_margin_minutes
+        ),
+    }
+
 def build_decision(
     evaluated_at,
     inbound_obs,
@@ -513,9 +568,9 @@ def build_decision(
         bands_cfg,
     )
 
-    inbound_obs = inbound_obs or {}
+    inbound_data = inbound_obs or {}
 
-    inbound_platform = inbound_obs.get("platform")
+    inbound_platform = inbound_data.get("platform")
 
     original_details.update({
         "arrival_cutoff": iso(
@@ -571,6 +626,30 @@ def build_decision(
         bands_cfg,
     )
 
+    if withdrawn:
+        withdrawn_service = get_service(
+            onward_services,
+            withdrawn["previous_run_id"],
+        ) 
+
+        withdrawn.update({
+            "run_id": withdrawn["previous_run_id"],
+
+            "service_code": (
+                withdrawn_service["service_code"]
+                if withdrawn_service else None
+            ),
+
+            "departure_scheduled": (
+                withdrawn_service["scheduled_departure"]
+                if withdrawn_service else None
+            ),
+
+            "new_margin_minutes": (
+                withdrawn["current_margin_minutes"]
+            ),
+        })
+
     reason = build_reason(result)
 
     if withdrawn:
@@ -588,13 +667,13 @@ def build_decision(
         "freshness": {
             "state": result.freshness_state,
             "age_minutes": result.age_minutes,
-            "observed_at": inbound_obs.get(
+            "observed_at": inbound_data.get(
                 "observed_at"
             ),
             "widening_applied_minutes": (
                 result.widening_applied_minutes
             ),
-            "source": inbound_obs.get("source"),
+            "source": inbound_data.get("source"),
         },
 
         "inbound": {
@@ -602,11 +681,11 @@ def build_decision(
             "service_code": (
                 inbound_service["service_code"]
             ),
-            "train_state": inbound_obs.get(
-                "train_state", "unknown"
+            "train_state": inbound_data.get(
+                "train_state", "unavailable"
             ),
             "platform": inbound_platform,
-            "eta_raw": inbound_obs.get(
+            "eta_raw": inbound_data.get(
                 "timing_bounds"
             ),
             "eta_effective": effective_eta(
@@ -633,6 +712,17 @@ def build_decision(
         "recommended_candidate": recommended,
 
         "withdrawn_candidate": withdrawn,
+
+        "extra_time_preview": build_extra_time_preview(
+            evaluated_at,
+            inbound_obs,
+            onward_services,
+            onward_obs_by_run,
+            original_run_id,
+            station_id,
+            transfer_preference,
+            bands_cfg,
+        ),
 
         "no_backup_message": (
             result.no_backup_message
