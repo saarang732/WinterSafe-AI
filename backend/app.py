@@ -107,7 +107,11 @@ def create_trip(payload: dict[str, Any]) -> dict[str, Any]:
 
     trip_id = f"trip_{uuid.uuid4().hex[:12]}"
     trip_token = secrets.token_urlsafe(32)
-    body, state = replay_replacement(trip_id, 0)
+    body, state = replay_replacement(
+        trip_id,
+        0,
+        trip_input=payload,
+    )
     trip_item = {
         "trip_id": trip_id,
         "trip_token_hash": token_hash(trip_token),
@@ -147,14 +151,14 @@ def advance_replay(trip_id: str, payload: dict[str, Any]) -> tuple[dict[str, Any
     if target < current:
         return None, {"error": "replay_can_only_advance"}
 
-    body, state = replay_replacement(trip_id, target)
+    body, state = replay_replacement(trip_id, target, trip_input=trip)
     trip["replay_state"] = body["replay_state"]
     trip["decision"] = body["decision"]
     if hasattr(STORE, "put_trip"):
         STORE.put_trip(trip)
     else:
         STORE.put({"pk": f"TRIP#{trip_id}", "sk": "META", **trip})
-    STORE.put_decision(trip_id, body["decision"], state)
+    STORE.put_decision(trip_id, body["decision"], body["replay_state"])
     for observation in replay_observations(target):
         if hasattr(STORE, "get_snapshot"):
             existing = STORE.get_snapshot(trip_id, observation["run_id"], observation["stop_id"])
