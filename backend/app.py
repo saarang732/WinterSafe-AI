@@ -209,12 +209,17 @@ def submit_update(trip_id: str, payload: dict[str, Any]) -> tuple[dict[str, Any]
         "synthetic_clock": payload["observed_at"],
     }
     decision = body["decision"]
-    from scripts.validate_fixtures import evaluate_reference, resolve_transfer_band, load_json
-
+    from backend.decision_engine import (
+    evaluate_trip,
+    evaluate_candidate,
+    explain_backup_change,
+    resolve_transfer_band,
+    load_json,
+    )
     bands = load_json("transfer_bands.json")
     onward_services = TIMETABLE["onward_services"]
     original_run_id = trip["onward_run_id"]
-    result = evaluate_reference(
+    result = evaluate_trip(
         observed_at,
         payload,
         onward_services,
@@ -230,13 +235,6 @@ def submit_update(trip_id: str, payload: dict[str, Any]) -> tuple[dict[str, Any]
 
     original = next(service for service in onward_services if service["run_id"] == original_run_id)
     inbound = TIMETABLE["inbound_services"][0]
-    _, transfer_min, transfer_max = resolve_transfer_band(
-        bands,
-        trip["interchange_station_id"],
-        payload.get("platform"),
-        original.get("scheduled_platform"),
-        trip["transfer_preference"],
-    )
     eta_raw = payload.get("timing_bounds")
 
     recommended = None
@@ -301,7 +299,7 @@ def submit_update(trip_id: str, payload: dict[str, Any]) -> tuple[dict[str, Any]
     decision["inbound"] = {
         "run_id": payload["run_id"],
         "service_code": inbound["service_code"],
-        "train_state": result.original_train_state,
+        "train_state": payload["train_state"],
         "platform": payload["platform"],
         "eta_raw": eta_raw,
         "eta_effective": eta_raw,
@@ -328,7 +326,7 @@ def submit_update(trip_id: str, payload: dict[str, Any]) -> tuple[dict[str, Any]
         },
         "departure_basis": "scheduled_assumption",
         "platform": original["scheduled_platform"],
-        "train_state": payload["train_state"],
+        "train_state": result.original_train_state,
         "arrival_cutoff": iso(result.arrival_cutoff),
         "margin_minutes": result.margin_minutes,
         "earliest_shortfall_minutes": max(0, -result.margin_minutes) if result.margin_minutes is not None else None,
