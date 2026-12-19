@@ -4,7 +4,7 @@
 > **Timezone:** All timestamps MUST be timezone-aware ISO-8601 strings in IST (`+05:30`), e.g. `2026-12-20T17:35:00+05:30`.  
 > **Synthetic Disclosure:** All v1 reference fixtures (`DEMO_JCT`, `WS-101`, `WS-212`, `WS-218`, `WS-242`) are synthetic and MUST be surfaced with `"is_synthetic": true` in API responses and labeled in UI/video/README.
 
-**Implementation Status:** The Lambda API and DynamoDB/SNS/EventBridge infrastructure are implemented in `backend/` and `template.yaml`. AWS deployment remains pending valid AWS credentials and SAM CLI access.
+**Implementation Status:** The Lambda API and DynamoDB/SNS/EventBridge infrastructure are deployed in stack `wintersafe-ai-fog-mode` in `ap-south-1`. API base URL: <https://vs04la5ze9.execute-api.ap-south-1.amazonaws.com>. Replay and manual API smoke tests passed. SNS email delivery still requires a configured and confirmed team inbox.
 
 ---
 

@@ -26,7 +26,8 @@ Resources:
     Properties:
       CorsConfiguration:
         AllowOrigins:
-          - "*"
+          - !Ref AmplifyOrigin
+          - http://localhost:5173
         AllowHeaders:
           - Content-Type
           - Authorization
@@ -43,7 +44,7 @@ Resources:
       Environment:
         Variables:
           TABLE_NAME: !Ref WinterSafeTable
-          CORS_ORIGIN: "*"
+          CORS_ORIGIN: !Ref AmplifyOrigin
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref WinterSafeTable

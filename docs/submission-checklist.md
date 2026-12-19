@@ -10,11 +10,12 @@
 - [x] **Local backend implementation:** API handlers, replay, DynamoDB storage, monitor Lambda, SNS handling, and SAM template exist in the repository.
 - [x] **Local backend tests:** `python3 -m unittest discover -s tests -v` passes.
 - [x] **Fixture and benchmark validation:** `python3 scripts/validate_fixtures.py --print-benchmark` passes.
-- [ ] **AWS template deployment:** Requires valid AWS credentials and SAM CLI access.
+- [x] **AWS backend deployment:** SAM stack deployed in `ap-south-1`; API, Lambdas, DynamoDB, EventBridge Scheduler, and SNS topic are present.
+- [x] **Backend API smoke tests:** Replay and manual modes pass against the deployed API.
 - [ ] **SNS confirmation:** Requires a reachable team inbox and confirmed subscription.
 
-- [ ] **Smoke test passes** on deployed Amplify + API Gateway + DynamoDB + EventBridge + SNS stack (`scripts/smoke_test_aws.py`).
-- [ ] **Benchmark & fixture tests pass** on final commit (`python3 -m unittest discover -s tests -v` and `python3 scripts/validate_fixtures.py --print-benchmark`).
+- [ ] **Full stack smoke test:** Verify Amplify + API Gateway + DynamoDB + EventBridge + SNS email end to end (`scripts/smoke_test_aws.py`).
+- [x] **Benchmark & fixture tests pass** locally (`python3 -m unittest discover -s tests -v` and `python3 scripts/validate_fixtures.py --print-benchmark`).
 - [ ] **AWS credits & cost sanity:** Check AWS Billing / Credits console; ensure no orphaned high-cost resources; confirm EventBridge schedule & DynamoDB on-demand are within free tier / credits.
 - [ ] **Public GitHub repository:** Clean commit history, MIT `LICENSE`, complete `README.md`, no committed secrets/tokens/`.env`.
 - [ ] **Signed-out YouTube video check:** Open the YouTube URL in an **incognito/signed-out** browser window; confirm duration is **under 3:00** and audio/text are legible on mobile & desktop.

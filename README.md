@@ -351,16 +351,20 @@ flowchart TD
 
 ### Deployment Status
 
-The Python backend, decision engine, local HTTP API,
-storage adapters and AWS infrastructure template are
-implemented in the repository.
+The backend stack was deployed to `ap-south-1` on
+December 19, 2026 using AWS SAM:
 
-Frontend integration, live AWS deployment and real
-SNS email delivery require final integration verification.
+- **Stack:** `wintersafe-ai-fog-mode`
+- **API base URL:** <https://vs04la5ze9.execute-api.ap-south-1.amazonaws.com>
+- **Deployed:** API Gateway HTTP API, Python 3.12 API and monitor Lambdas,
+  DynamoDB, EventBridge Scheduler, SNS topic and CloudWatch logs
+- **Verified:** SAM lint/build, replay and manual API smoke tests, duplicate
+  observation rejection, and a successful monitor Lambda invocation
 
-The architecture above represents the target deployment,
-not a claim that every cloud component has already been
-deployed and verified.
+The SNS topic has no email subscription yet. Email delivery requires a
+designated team inbox and confirmation of its SNS subscription. AWS Amplify
+hosting and the frontend integration remain Naitik's work; the live API is
+available for that integration.
 
 ---
 
@@ -634,7 +638,9 @@ The test suite covers:
 These results establish implementation consistency
 for the tested scenarios.
 
-Live cloud verification is a separate requirement.
+The backend has been deployed and its replay/manual API smoke tests
+passed against AWS. SNS email delivery still needs a confirmed inbox,
+and the frontend/Amplify integration is pending.
 
 ---
 
@@ -646,7 +652,7 @@ template for the backend.
 With valid AWS credentials and AWS SAM CLI configured:
 
 ```bash
-sam build
+sam build --template-file template.yaml
 sam deploy --guided
 ```
 
@@ -655,14 +661,10 @@ Refer to the
 for configuration, deployment parameters, notification
 setup and operational verification.
 
-After deployment, execute:
+The deployed API can be checked with:
 
 ```bash
-python scripts/acceptance_test.py --base-url "<API_GATEWAY_URL>"
-```
-
-```bash
-python scripts/smoke_test_aws.py --base-url "<API_GATEWAY_URL>" --mode replay
+python scripts/smoke_test_aws.py --base-url "https://vs04la5ze9.execute-api.ap-south-1.amazonaws.com" --mode replay
 ```
 
 Before claiming successful cloud integration, verify:
