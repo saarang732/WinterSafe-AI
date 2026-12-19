@@ -361,13 +361,12 @@ December 19, 2026 using AWS SAM:
 - **Verified:** SAM lint/build, replay and manual API smoke tests, duplicate
   observation rejection, and a successful monitor Lambda invocation
 
-The SNS topic has a confirmed team email subscription, and the team reports
-that a direct SNS test email arrived. The EventBridge schedule is enabled and
-has invoked the monitor 60 times per hour with no Lambda errors in the latest
-two hours checked. A scheduled `operator_replay` alert and its matching
-CloudWatch/email `event_id` still need end-to-end verification; no operator
-replay trip is currently seeded. AWS Amplify hosting and frontend integration
-remain Naitik's work.
+The SNS topic has a confirmed team email subscription. A scheduled
+`operator_replay` reached its final checkpoint, both application alerts were
+published, and their `event_id` values matched the monitor's CloudWatch logs.
+SNS CloudWatch metrics also recorded notification delivery. The EventBridge
+schedule remains enabled; AWS Amplify hosting and frontend integration remain
+Naitik's work.
 
 ---
 
@@ -642,9 +641,9 @@ These results establish implementation consistency
 for the tested scenarios.
 
 The backend has been deployed and its replay/manual API smoke tests
-passed against AWS. The SNS subscription is confirmed and direct email
-delivery is reported working; scheduled alert correlation and the
-frontend/Amplify integration remain pending.
+passed against AWS. A scheduled operator replay published SNS alerts with
+matching CloudWatch event IDs. The frontend/Amplify integration remains
+pending.
 
 ---
 

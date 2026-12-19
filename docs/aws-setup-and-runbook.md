@@ -3,7 +3,7 @@
 **Owners:** Arnav (setup notes & Dec 20 smoke test) · Neev (backend deployment and SNS setup)
 **Target Region:** `ap-south-1` (Mumbai, closest to IST demo users) — or your team's active AWS Winter Hacks region with available credits.
 
-**Deployment Status:** Stack `wintersafe-ai-fog-mode` is deployed in `ap-south-1`. API base URL: <https://vs04la5ze9.execute-api.ap-south-1.amazonaws.com>. Replay/manual API tests passed. The SNS team inbox subscription is confirmed, and the team reports direct email delivery works. The enabled monitor has had 60 invocations per hour and zero errors in the latest two hours checked. No operator replay is currently seeded, so scheduled alert delivery and event-ID correlation remain to be verified. Amplify hosting is not part of this backend stack.
+**Deployment Status:** Stack `wintersafe-ai-fog-mode` is deployed in `ap-south-1`. API base URL: <https://vs04la5ze9.execute-api.ap-south-1.amazonaws.com>. Replay/manual API tests passed. The SNS team inbox subscription is confirmed. A scheduled `operator_replay` reached its final checkpoint; both application alerts were published and their event IDs matched CloudWatch logs. SNS metrics recorded notification delivery. The enabled monitor had 60 invocations per hour and zero errors in the latest two hours checked. Amplify hosting is not part of this backend stack.
 
 ---
 
@@ -30,8 +30,8 @@
 - [x] Monitor Lambda invoked successfully; EventBridge schedule is enabled at `rate(1 minute)`.
 - [x] Team inbox configured and SNS subscription confirmed; direct test email reported working.
 - [x] EventBridge monitor invocations observed (60/hour, zero Lambda errors in the latest two hours checked).
+- [x] Scheduled operator replay completed; both SNS publishes and CloudWatch event-ID correlations verified.
 - [ ] Check AWS credits and billing alarm.
-- [ ] Create an `operator_replay` trip and verify its scheduled SNS alert arrives with the matching `event_id` in CloudWatch.
 - [ ] Replace the wildcard `AmplifyOrigin` with the deployed Amplify origin once Naitik's frontend is ready.
 
 ```bash
@@ -98,7 +98,7 @@ MonitorFunction:
           Description: "WinterSafe Fog Mode 1-minute connection monitor"
 ```
 
-> **Note for Demo Replay:** Create one private trip with `mode: "operator_replay"`. On each 1-minute EventBridge invocation, the monitor advances it through the replay checkpoints. The deployed API currently has no dedicated reset endpoint or seed/reset CLI; create a new operator replay trip for another run. The inbox is confirmed, but the scheduled alert path and matching CloudWatch `event_id` still need verification.
+> **Note for Demo Replay:** Create one private trip with `mode: "operator_replay"`. On each 1-minute EventBridge invocation, the monitor advances it through the replay checkpoints. A scheduled replay and both alert/event-ID correlations have been verified. There is no dedicated reset endpoint or seed/reset CLI; create a new operator replay trip for another run.
 
 ---
 
@@ -128,6 +128,6 @@ Match the `event_id` shown in the delivered SNS email body/subject against the C
    ```bash
    python3 scripts/smoke_test_aws.py --base-url https://<api-id>.execute-api.<region>.amazonaws.com --mode replay
    ```
-3. Trigger/reset the `operator_replay` trip, wait 4–5 minutes for EventBridge 1-minute ticks, and confirm:
+3. Create a new `operator_replay` trip, wait 4–5 minutes for EventBridge 1-minute ticks, and confirm:
    - Email arrives in the pre-confirmed inbox for `frame_3` (`18:18` withdrawn -> `18:42`).
    - CloudWatch Logs Insights shows matching `event_id` and `delivery_state = "published"`.

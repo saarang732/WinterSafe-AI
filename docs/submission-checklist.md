@@ -13,7 +13,7 @@
 - [x] **AWS backend deployment:** SAM stack deployed in `ap-south-1`; API, Lambdas, DynamoDB, EventBridge Scheduler, and SNS topic are present.
 - [x] **Backend API smoke tests:** Replay and manual modes pass against the deployed API.
 - [x] **SNS confirmation:** Team inbox subscription is confirmed; direct test delivery is reported working.
-- [ ] **Scheduled alert correlation:** Seed an `operator_replay`, verify an SNS alert arrives, and match its `event_id` to the CloudWatch log.
+- [x] **Scheduled alert correlation:** An `operator_replay` published both SNS alerts; their `event_id` values matched CloudWatch logs.
 
 - [ ] **Full stack smoke test:** Verify Amplify + API Gateway + DynamoDB + EventBridge + SNS email end to end (`scripts/smoke_test_aws.py`).
 - [x] **Benchmark & fixture tests pass** locally (`python3 -m unittest discover -s tests -v` and `python3 scripts/validate_fixtures.py --print-benchmark`).
