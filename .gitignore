@@ -222,3 +222,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node / Frontend
+node_modules/
+web/dist/
+.env.local
+
+# Local frontend artifacts
+*.tsbuildinfo
+artifacts/
