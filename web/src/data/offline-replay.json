@@ -1,0 +1,2850 @@
+{
+  "2026-12-20:WS-212/standard": [
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "standard",
+      "replay_state": {
+        "step_index": 0,
+        "total_steps": 4,
+        "step_id": "frame_1_fresh_on_track",
+        "synthetic_clock": "2026-12-20T17:35:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:35:00+05:30",
+        "status": "on_track",
+        "status_label": "On track",
+        "freshness": {
+          "state": "fresh",
+          "age_minutes": 0,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 0,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 12,
+          "max_minutes": 16,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:00:00+05:30",
+          "latest": "2026-12-20T18:08:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:12:00+05:30",
+            "latest": "2026-12-20T18:12:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+          "margin_minutes": 4,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:31:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 12,
+            "max_minutes": 16,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T18:02:00+05:30",
+          "margin_minutes": 10,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 17,
+          "transfer_band_max_minutes": 21,
+          "original_arrival_cutoff": "2026-12-20T17:51:00+05:30",
+          "original_margin_minutes": -1,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 5
+        },
+        "no_backup_message": null,
+        "next_action": "Keep monitoring.",
+        "headline": "On track for WS-212.",
+        "reason": "The latest estimated ready time clears the earliest departure by 4 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 1,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "standard",
+      "replay_state": {
+        "step_index": 1,
+        "total_steps": 4,
+        "step_id": "frame_2a_stale_check_1",
+        "synthetic_clock": "2026-12-20T17:46:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:46:00+05:30",
+        "status": "at_risk",
+        "status_label": "At risk",
+        "freshness": {
+          "state": "stale",
+          "age_minutes": 11,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 8,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T18:00:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 12,
+          "max_minutes": 16,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:00:00+05:30",
+          "latest": "2026-12-20T18:16:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:12:00+05:30",
+            "latest": "2026-12-20T18:12:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+          "margin_minutes": -4,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:31:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 12,
+            "max_minutes": 16,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T18:02:00+05:30",
+          "margin_minutes": 2,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 17,
+          "transfer_band_max_minutes": 21,
+          "original_arrival_cutoff": "2026-12-20T17:51:00+05:30",
+          "original_margin_minutes": -9,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 21
+        },
+        "no_backup_message": null,
+        "next_action": "Review the recommended replacement and verify ticket availability.",
+        "headline": "At risk for WS-212.",
+        "reason": "The estimated ready window overlaps the original departure window. The conservative connection margin is -4 minutes. The overdue observation widened the latest ETA by 8 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_1",
+          "state": "watching",
+          "consecutive_risk_checks": 1,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "standard",
+      "replay_state": {
+        "step_index": 2,
+        "total_steps": 4,
+        "step_id": "frame_2b_stale_check_2_headsup",
+        "synthetic_clock": "2026-12-20T17:47:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:47:00+05:30",
+        "status": "at_risk",
+        "status_label": "At risk",
+        "freshness": {
+          "state": "stale",
+          "age_minutes": 12,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 8,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T18:00:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 12,
+          "max_minutes": 16,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:00:00+05:30",
+          "latest": "2026-12-20T18:16:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:12:00+05:30",
+            "latest": "2026-12-20T18:12:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+          "margin_minutes": -4,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:31:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 12,
+            "max_minutes": 16,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T18:02:00+05:30",
+          "margin_minutes": 2,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 17,
+          "transfer_band_max_minutes": 21,
+          "original_arrival_cutoff": "2026-12-20T17:51:00+05:30",
+          "original_margin_minutes": -9,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 21
+        },
+        "no_backup_message": null,
+        "next_action": "Review the recommended replacement and verify ticket availability.",
+        "headline": "At risk for WS-212.",
+        "reason": "The estimated ready window overlaps the original departure window. The conservative connection margin is -4 minutes. The overdue observation widened the latest ETA by 8 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_1",
+          "state": "alerted",
+          "consecutive_risk_checks": 2,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": "2026-12-20:WS-218"
+        },
+        "latest_alert": {
+          "alert_id": "alrt_trip_offline_001",
+          "event_id": "eb_20261220T174700_0001",
+          "episode_id": "ep_1",
+          "trigger_type": "risk_headsup_overdue",
+          "title": "Update overdue \u2014 18:12 at risk, prepare for 18:18",
+          "message": "The estimated ready window overlaps the original departure window. The conservative connection margin is -4 minutes. The overdue observation widened the latest ETA by 8 minutes.",
+          "created_at": "2026-12-20T17:47:00+05:30",
+          "delivery_state": "in_app_only"
+        }
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "standard",
+      "replay_state": {
+        "step_index": 3,
+        "total_steps": 4,
+        "step_id": "frame_3_eta_and_platform_shift",
+        "synthetic_clock": "2026-12-20T17:49:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:49:00+05:30",
+        "status": "likely_miss",
+        "status_label": "Likely miss",
+        "freshness": {
+          "state": "fresh",
+          "age_minutes": 0,
+          "observed_at": "2026-12-20T17:49:00+05:30",
+          "widening_applied_minutes": 0,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "8",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:56:00+05:30",
+            "latest": "2026-12-20T18:02:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:56:00+05:30",
+            "latest": "2026-12-20T18:02:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "long_crossing",
+          "inbound_platform": "8",
+          "onward_platform": "3",
+          "min_minutes": 18,
+          "max_minutes": 22,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:14:00+05:30",
+          "latest": "2026-12-20T18:24:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:12:00+05:30",
+            "latest": "2026-12-20T18:12:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:50:00+05:30",
+          "margin_minutes": -12,
+          "earliest_shortfall_minutes": 2
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:55:00+05:30",
+          "transfer_band": {
+            "category": "long_crossing",
+            "inbound_platform": "8",
+            "onward_platform": "3",
+            "min_minutes": 18,
+            "max_minutes": 22,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T18:20:00+05:30",
+          "margin_minutes": 18,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": {
+          "previous_run_id": "2026-12-20:WS-218",
+          "replacement_run_id": "2026-12-20:WS-242",
+          "previous_margin_minutes": 2,
+          "current_margin_minutes": -6,
+          "margin_lost_minutes": 8,
+          "eta_change_minutes": 2,
+          "transfer_change_minutes": 6,
+          "reason": "The latest ETA moved 2 min later. The longest estimated transfer increased by 6 min. The previous backup now falls 6 min short.",
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "new_margin_minutes": -6
+        },
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 23,
+          "transfer_band_max_minutes": 27,
+          "original_arrival_cutoff": "2026-12-20T17:45:00+05:30",
+          "original_margin_minutes": -17,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 13
+        },
+        "no_backup_message": null,
+        "next_action": "Review the recommended replacement and verify ticket availability.",
+        "headline": "Likely miss for WS-212.",
+        "reason": "The original connection is unlikely to be reachable within the estimated transfer window. The latest ETA moved 2 min later. The longest estimated transfer increased by 6 min. The previous backup now falls 6 min short.",
+        "alert_episode": {
+          "episode_id": "ep_1",
+          "state": "alerted",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": "2026-12-20:WS-242"
+        },
+        "latest_alert": {
+          "alert_id": "alrt_trip_offline_002",
+          "event_id": "eb_20261220T174900_0001",
+          "episode_id": "ep_1",
+          "trigger_type": "escalation_and_backup_changed",
+          "title": "Likely miss for 18:12 \u2014 switch to 18:42",
+          "message": "The original connection is unlikely to be reachable within the estimated transfer window. The latest ETA moved 2 min later. The longest estimated transfer increased by 6 min. The previous backup now falls 6 min short.",
+          "created_at": "2026-12-20T17:49:00+05:30",
+          "delivery_state": "in_app_only"
+        }
+      }
+    }
+  ],
+  "2026-12-20:WS-212/extra_time": [
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "extra_time",
+      "replay_state": {
+        "step_index": 0,
+        "total_steps": 4,
+        "step_id": "frame_1_fresh_on_track",
+        "synthetic_clock": "2026-12-20T17:35:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:35:00+05:30",
+        "status": "at_risk",
+        "status_label": "At risk",
+        "freshness": {
+          "state": "fresh",
+          "age_minutes": 0,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 0,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 17,
+          "max_minutes": 21,
+          "extra_time_applied": true
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:05:00+05:30",
+          "latest": "2026-12-20T18:13:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:12:00+05:30",
+            "latest": "2026-12-20T18:12:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:51:00+05:30",
+          "margin_minutes": -1,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:31:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 17,
+            "max_minutes": 21,
+            "extra_time_applied": true
+          },
+          "arrival_cutoff": "2026-12-20T17:57:00+05:30",
+          "margin_minutes": 5,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": null,
+        "no_backup_message": null,
+        "next_action": "Review the recommended replacement and verify ticket availability.",
+        "headline": "At risk for WS-212.",
+        "reason": "The estimated ready window overlaps the original departure window. The conservative connection margin is -1 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "extra_time",
+      "replay_state": {
+        "step_index": 1,
+        "total_steps": 4,
+        "step_id": "frame_2a_stale_check_1",
+        "synthetic_clock": "2026-12-20T17:46:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:46:00+05:30",
+        "status": "at_risk",
+        "status_label": "At risk",
+        "freshness": {
+          "state": "stale",
+          "age_minutes": 11,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 8,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T18:00:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 17,
+          "max_minutes": 21,
+          "extra_time_applied": true
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:05:00+05:30",
+          "latest": "2026-12-20T18:21:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:12:00+05:30",
+            "latest": "2026-12-20T18:12:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:51:00+05:30",
+          "margin_minutes": -9,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:55:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 17,
+            "max_minutes": 21,
+            "extra_time_applied": true
+          },
+          "arrival_cutoff": "2026-12-20T18:21:00+05:30",
+          "margin_minutes": 21,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": {
+          "previous_run_id": "2026-12-20:WS-218",
+          "replacement_run_id": "2026-12-20:WS-242",
+          "previous_margin_minutes": 5,
+          "current_margin_minutes": -3,
+          "margin_lost_minutes": 8,
+          "eta_change_minutes": 8,
+          "transfer_change_minutes": 0,
+          "reason": "The latest ETA moved 8 min later. The previous backup now falls 3 min short.",
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "new_margin_minutes": -3
+        },
+        "extra_time_preview": null,
+        "no_backup_message": null,
+        "next_action": "Review the recommended replacement and verify ticket availability.",
+        "headline": "At risk for WS-212.",
+        "reason": "The estimated ready window overlaps the original departure window. The conservative connection margin is -9 minutes. The overdue observation widened the latest ETA by 8 minutes. The latest ETA moved 8 min later. The previous backup now falls 3 min short.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "extra_time",
+      "replay_state": {
+        "step_index": 2,
+        "total_steps": 4,
+        "step_id": "frame_2b_stale_check_2_headsup",
+        "synthetic_clock": "2026-12-20T17:47:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:47:00+05:30",
+        "status": "at_risk",
+        "status_label": "At risk",
+        "freshness": {
+          "state": "stale",
+          "age_minutes": 12,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 8,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T18:00:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 17,
+          "max_minutes": 21,
+          "extra_time_applied": true
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:05:00+05:30",
+          "latest": "2026-12-20T18:21:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:12:00+05:30",
+            "latest": "2026-12-20T18:12:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:51:00+05:30",
+          "margin_minutes": -9,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:55:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 17,
+            "max_minutes": 21,
+            "extra_time_applied": true
+          },
+          "arrival_cutoff": "2026-12-20T18:21:00+05:30",
+          "margin_minutes": 21,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": null,
+        "no_backup_message": null,
+        "next_action": "Review the recommended replacement and verify ticket availability.",
+        "headline": "At risk for WS-212.",
+        "reason": "The estimated ready window overlaps the original departure window. The conservative connection margin is -9 minutes. The overdue observation widened the latest ETA by 8 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "extra_time",
+      "replay_state": {
+        "step_index": 3,
+        "total_steps": 4,
+        "step_id": "frame_3_eta_and_platform_shift",
+        "synthetic_clock": "2026-12-20T17:49:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:49:00+05:30",
+        "status": "likely_miss",
+        "status_label": "Likely miss",
+        "freshness": {
+          "state": "fresh",
+          "age_minutes": 0,
+          "observed_at": "2026-12-20T17:49:00+05:30",
+          "widening_applied_minutes": 0,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "8",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:56:00+05:30",
+            "latest": "2026-12-20T18:02:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:56:00+05:30",
+            "latest": "2026-12-20T18:02:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "long_crossing",
+          "inbound_platform": "8",
+          "onward_platform": "3",
+          "min_minutes": 23,
+          "max_minutes": 27,
+          "extra_time_applied": true
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:19:00+05:30",
+          "latest": "2026-12-20T18:29:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:12:00+05:30",
+            "latest": "2026-12-20T18:12:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:45:00+05:30",
+          "margin_minutes": -17,
+          "earliest_shortfall_minutes": 7
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:55:00+05:30",
+          "transfer_band": {
+            "category": "long_crossing",
+            "inbound_platform": "8",
+            "onward_platform": "3",
+            "min_minutes": 23,
+            "max_minutes": 27,
+            "extra_time_applied": true
+          },
+          "arrival_cutoff": "2026-12-20T18:15:00+05:30",
+          "margin_minutes": 13,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": null,
+        "no_backup_message": null,
+        "next_action": "Review the recommended replacement and verify ticket availability.",
+        "headline": "Likely miss for WS-212.",
+        "reason": "The original connection is unlikely to be reachable within the estimated transfer window.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    }
+  ],
+  "2026-12-20:WS-218/standard": [
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "standard",
+      "replay_state": {
+        "step_index": 0,
+        "total_steps": 4,
+        "step_id": "frame_1_fresh_on_track",
+        "synthetic_clock": "2026-12-20T17:35:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:35:00+05:30",
+        "status": "on_track",
+        "status_label": "On track",
+        "freshness": {
+          "state": "fresh",
+          "age_minutes": 0,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 0,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 12,
+          "max_minutes": 16,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:00:00+05:30",
+          "latest": "2026-12-20T18:08:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T18:02:00+05:30",
+          "margin_minutes": 10,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:12:00+05:30",
+            "latest": "2026-12-20T18:12:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:25:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 12,
+            "max_minutes": 16,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+          "margin_minutes": 4,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 17,
+          "transfer_band_max_minutes": 21,
+          "original_arrival_cutoff": "2026-12-20T17:57:00+05:30",
+          "original_margin_minutes": 5,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 29
+        },
+        "no_backup_message": null,
+        "next_action": "Keep monitoring.",
+        "headline": "On track for WS-218.",
+        "reason": "The latest estimated ready time clears the earliest departure by 10 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "standard",
+      "replay_state": {
+        "step_index": 1,
+        "total_steps": 4,
+        "step_id": "frame_2a_stale_check_1",
+        "synthetic_clock": "2026-12-20T17:46:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:46:00+05:30",
+        "status": "on_track",
+        "status_label": "On track",
+        "freshness": {
+          "state": "stale",
+          "age_minutes": 11,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 8,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T18:00:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 12,
+          "max_minutes": 16,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:00:00+05:30",
+          "latest": "2026-12-20T18:16:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T18:02:00+05:30",
+          "margin_minutes": 2,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:55:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 12,
+            "max_minutes": 16,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T18:26:00+05:30",
+          "margin_minutes": 26,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": {
+          "previous_run_id": "2026-12-20:WS-212",
+          "replacement_run_id": "2026-12-20:WS-242",
+          "previous_margin_minutes": 4,
+          "current_margin_minutes": -4,
+          "margin_lost_minutes": 8,
+          "eta_change_minutes": 8,
+          "transfer_change_minutes": 0,
+          "reason": "The latest ETA moved 8 min later. The previous backup now falls 4 min short.",
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "new_margin_minutes": -4
+        },
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 17,
+          "transfer_band_max_minutes": 21,
+          "original_arrival_cutoff": "2026-12-20T17:57:00+05:30",
+          "original_margin_minutes": -3,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 21
+        },
+        "no_backup_message": null,
+        "next_action": "Keep monitoring.",
+        "headline": "On track for WS-218.",
+        "reason": "The latest estimated ready time clears the earliest departure by 2 minutes. The latest ETA moved 8 min later. The previous backup now falls 4 min short.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "standard",
+      "replay_state": {
+        "step_index": 2,
+        "total_steps": 4,
+        "step_id": "frame_2b_stale_check_2_headsup",
+        "synthetic_clock": "2026-12-20T17:47:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:47:00+05:30",
+        "status": "on_track",
+        "status_label": "On track",
+        "freshness": {
+          "state": "stale",
+          "age_minutes": 12,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 8,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T18:00:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 12,
+          "max_minutes": 16,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:00:00+05:30",
+          "latest": "2026-12-20T18:16:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T18:02:00+05:30",
+          "margin_minutes": 2,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:55:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 12,
+            "max_minutes": 16,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T18:26:00+05:30",
+          "margin_minutes": 26,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 17,
+          "transfer_band_max_minutes": 21,
+          "original_arrival_cutoff": "2026-12-20T17:57:00+05:30",
+          "original_margin_minutes": -3,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 21
+        },
+        "no_backup_message": null,
+        "next_action": "Keep monitoring.",
+        "headline": "On track for WS-218.",
+        "reason": "The latest estimated ready time clears the earliest departure by 2 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "standard",
+      "replay_state": {
+        "step_index": 3,
+        "total_steps": 4,
+        "step_id": "frame_3_eta_and_platform_shift",
+        "synthetic_clock": "2026-12-20T17:49:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:49:00+05:30",
+        "status": "at_risk",
+        "status_label": "At risk",
+        "freshness": {
+          "state": "fresh",
+          "age_minutes": 0,
+          "observed_at": "2026-12-20T17:49:00+05:30",
+          "widening_applied_minutes": 0,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "8",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:56:00+05:30",
+            "latest": "2026-12-20T18:02:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:56:00+05:30",
+            "latest": "2026-12-20T18:02:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "long_crossing",
+          "inbound_platform": "8",
+          "onward_platform": "3",
+          "min_minutes": 18,
+          "max_minutes": 22,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:14:00+05:30",
+          "latest": "2026-12-20T18:24:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+          "margin_minutes": -6,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:55:00+05:30",
+          "transfer_band": {
+            "category": "long_crossing",
+            "inbound_platform": "8",
+            "onward_platform": "3",
+            "min_minutes": 18,
+            "max_minutes": 22,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T18:20:00+05:30",
+          "margin_minutes": 18,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 23,
+          "transfer_band_max_minutes": 27,
+          "original_arrival_cutoff": "2026-12-20T17:51:00+05:30",
+          "original_margin_minutes": -11,
+          "recommended_run_id": "2026-12-20:WS-242",
+          "recommended_margin_minutes": 13
+        },
+        "no_backup_message": null,
+        "next_action": "Review the recommended replacement and verify ticket availability.",
+        "headline": "At risk for WS-218.",
+        "reason": "The estimated ready window overlaps the original departure window. The conservative connection margin is -6 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    }
+  ],
+  "2026-12-20:WS-218/extra_time": [
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "extra_time",
+      "replay_state": {
+        "step_index": 0,
+        "total_steps": 4,
+        "step_id": "frame_1_fresh_on_track",
+        "synthetic_clock": "2026-12-20T17:35:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:35:00+05:30",
+        "status": "on_track",
+        "status_label": "On track",
+        "freshness": {
+          "state": "fresh",
+          "age_minutes": 0,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 0,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 17,
+          "max_minutes": 21,
+          "extra_time_applied": true
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:05:00+05:30",
+          "latest": "2026-12-20T18:13:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:57:00+05:30",
+          "margin_minutes": 5,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:55:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 17,
+            "max_minutes": 21,
+            "extra_time_applied": true
+          },
+          "arrival_cutoff": "2026-12-20T18:21:00+05:30",
+          "margin_minutes": 29,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": null,
+        "no_backup_message": null,
+        "next_action": "Keep monitoring.",
+        "headline": "On track for WS-218.",
+        "reason": "The latest estimated ready time clears the earliest departure by 5 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "extra_time",
+      "replay_state": {
+        "step_index": 1,
+        "total_steps": 4,
+        "step_id": "frame_2a_stale_check_1",
+        "synthetic_clock": "2026-12-20T17:46:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:46:00+05:30",
+        "status": "at_risk",
+        "status_label": "At risk",
+        "freshness": {
+          "state": "stale",
+          "age_minutes": 11,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 8,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T18:00:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 17,
+          "max_minutes": 21,
+          "extra_time_applied": true
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:05:00+05:30",
+          "latest": "2026-12-20T18:21:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:57:00+05:30",
+          "margin_minutes": -3,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:55:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 17,
+            "max_minutes": 21,
+            "extra_time_applied": true
+          },
+          "arrival_cutoff": "2026-12-20T18:21:00+05:30",
+          "margin_minutes": 21,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": null,
+        "no_backup_message": null,
+        "next_action": "Review the recommended replacement and verify ticket availability.",
+        "headline": "At risk for WS-218.",
+        "reason": "The estimated ready window overlaps the original departure window. The conservative connection margin is -3 minutes. The overdue observation widened the latest ETA by 8 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "extra_time",
+      "replay_state": {
+        "step_index": 2,
+        "total_steps": 4,
+        "step_id": "frame_2b_stale_check_2_headsup",
+        "synthetic_clock": "2026-12-20T17:47:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:47:00+05:30",
+        "status": "at_risk",
+        "status_label": "At risk",
+        "freshness": {
+          "state": "stale",
+          "age_minutes": 12,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 8,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T18:00:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 17,
+          "max_minutes": 21,
+          "extra_time_applied": true
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:05:00+05:30",
+          "latest": "2026-12-20T18:21:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:57:00+05:30",
+          "margin_minutes": -3,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:55:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 17,
+            "max_minutes": 21,
+            "extra_time_applied": true
+          },
+          "arrival_cutoff": "2026-12-20T18:21:00+05:30",
+          "margin_minutes": 21,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": null,
+        "no_backup_message": null,
+        "next_action": "Review the recommended replacement and verify ticket availability.",
+        "headline": "At risk for WS-218.",
+        "reason": "The estimated ready window overlaps the original departure window. The conservative connection margin is -3 minutes. The overdue observation widened the latest ETA by 8 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "extra_time",
+      "replay_state": {
+        "step_index": 3,
+        "total_steps": 4,
+        "step_id": "frame_3_eta_and_platform_shift",
+        "synthetic_clock": "2026-12-20T17:49:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:49:00+05:30",
+        "status": "likely_miss",
+        "status_label": "Likely miss",
+        "freshness": {
+          "state": "fresh",
+          "age_minutes": 0,
+          "observed_at": "2026-12-20T17:49:00+05:30",
+          "widening_applied_minutes": 0,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "8",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:56:00+05:30",
+            "latest": "2026-12-20T18:02:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:56:00+05:30",
+            "latest": "2026-12-20T18:02:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "long_crossing",
+          "inbound_platform": "8",
+          "onward_platform": "3",
+          "min_minutes": 23,
+          "max_minutes": 27,
+          "extra_time_applied": true
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:19:00+05:30",
+          "latest": "2026-12-20T18:29:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T17:51:00+05:30",
+          "margin_minutes": -11,
+          "earliest_shortfall_minutes": 1
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:55:00+05:30",
+          "transfer_band": {
+            "category": "long_crossing",
+            "inbound_platform": "8",
+            "onward_platform": "3",
+            "min_minutes": 23,
+            "max_minutes": 27,
+            "extra_time_applied": true
+          },
+          "arrival_cutoff": "2026-12-20T18:15:00+05:30",
+          "margin_minutes": 13,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": null,
+        "no_backup_message": null,
+        "next_action": "Review the recommended replacement and verify ticket availability.",
+        "headline": "Likely miss for WS-218.",
+        "reason": "The original connection is unlikely to be reachable within the estimated transfer window.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    }
+  ],
+  "2026-12-20:WS-242/standard": [
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "standard",
+      "replay_state": {
+        "step_index": 0,
+        "total_steps": 4,
+        "step_id": "frame_1_fresh_on_track",
+        "synthetic_clock": "2026-12-20T17:35:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:35:00+05:30",
+        "status": "on_track",
+        "status_label": "On track",
+        "freshness": {
+          "state": "fresh",
+          "age_minutes": 0,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 0,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 12,
+          "max_minutes": 16,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:00:00+05:30",
+          "latest": "2026-12-20T18:08:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T18:26:00+05:30",
+          "margin_minutes": 34,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:12:00+05:30",
+            "latest": "2026-12-20T18:12:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:25:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 12,
+            "max_minutes": 16,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T17:56:00+05:30",
+          "margin_minutes": 4,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 17,
+          "transfer_band_max_minutes": 21,
+          "original_arrival_cutoff": "2026-12-20T18:21:00+05:30",
+          "original_margin_minutes": 29,
+          "recommended_run_id": "2026-12-20:WS-218",
+          "recommended_margin_minutes": 5
+        },
+        "no_backup_message": null,
+        "next_action": "Keep monitoring.",
+        "headline": "On track for WS-242.",
+        "reason": "The latest estimated ready time clears the earliest departure by 34 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "standard",
+      "replay_state": {
+        "step_index": 1,
+        "total_steps": 4,
+        "step_id": "frame_2a_stale_check_1",
+        "synthetic_clock": "2026-12-20T17:46:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:46:00+05:30",
+        "status": "on_track",
+        "status_label": "On track",
+        "freshness": {
+          "state": "stale",
+          "age_minutes": 11,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 8,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T18:00:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 12,
+          "max_minutes": 16,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:00:00+05:30",
+          "latest": "2026-12-20T18:16:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T18:26:00+05:30",
+          "margin_minutes": 26,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:31:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 12,
+            "max_minutes": 16,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T18:02:00+05:30",
+          "margin_minutes": 2,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": {
+          "previous_run_id": "2026-12-20:WS-212",
+          "replacement_run_id": "2026-12-20:WS-218",
+          "previous_margin_minutes": 4,
+          "current_margin_minutes": -4,
+          "margin_lost_minutes": 8,
+          "eta_change_minutes": 8,
+          "transfer_change_minutes": 0,
+          "reason": "The latest ETA moved 8 min later. The previous backup now falls 4 min short.",
+          "run_id": "2026-12-20:WS-212",
+          "service_code": "WS-212",
+          "departure_scheduled": "2026-12-20T18:12:00+05:30",
+          "new_margin_minutes": -4
+        },
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 17,
+          "transfer_band_max_minutes": 21,
+          "original_arrival_cutoff": "2026-12-20T18:21:00+05:30",
+          "original_margin_minutes": 21,
+          "recommended_run_id": null,
+          "recommended_margin_minutes": null
+        },
+        "no_backup_message": null,
+        "next_action": "Keep monitoring.",
+        "headline": "On track for WS-242.",
+        "reason": "The latest estimated ready time clears the earliest departure by 26 minutes. The latest ETA moved 8 min later. The previous backup now falls 4 min short.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "standard",
+      "replay_state": {
+        "step_index": 2,
+        "total_steps": 4,
+        "step_id": "frame_2b_stale_check_2_headsup",
+        "synthetic_clock": "2026-12-20T17:47:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:47:00+05:30",
+        "status": "on_track",
+        "status_label": "On track",
+        "freshness": {
+          "state": "stale",
+          "age_minutes": 12,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 8,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T18:00:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 12,
+          "max_minutes": 16,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:00:00+05:30",
+          "latest": "2026-12-20T18:16:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T18:26:00+05:30",
+          "margin_minutes": 26,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:31:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 12,
+            "max_minutes": 16,
+            "extra_time_applied": false
+          },
+          "arrival_cutoff": "2026-12-20T18:02:00+05:30",
+          "margin_minutes": 2,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 17,
+          "transfer_band_max_minutes": 21,
+          "original_arrival_cutoff": "2026-12-20T18:21:00+05:30",
+          "original_margin_minutes": 21,
+          "recommended_run_id": null,
+          "recommended_margin_minutes": null
+        },
+        "no_backup_message": null,
+        "next_action": "Keep monitoring.",
+        "headline": "On track for WS-242.",
+        "reason": "The latest estimated ready time clears the earliest departure by 26 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "standard",
+      "replay_state": {
+        "step_index": 3,
+        "total_steps": 4,
+        "step_id": "frame_3_eta_and_platform_shift",
+        "synthetic_clock": "2026-12-20T17:49:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:49:00+05:30",
+        "status": "on_track",
+        "status_label": "On track",
+        "freshness": {
+          "state": "fresh",
+          "age_minutes": 0,
+          "observed_at": "2026-12-20T17:49:00+05:30",
+          "widening_applied_minutes": 0,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "8",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:56:00+05:30",
+            "latest": "2026-12-20T18:02:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:56:00+05:30",
+            "latest": "2026-12-20T18:02:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "long_crossing",
+          "inbound_platform": "8",
+          "onward_platform": "3",
+          "min_minutes": 18,
+          "max_minutes": 22,
+          "extra_time_applied": false
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:14:00+05:30",
+          "latest": "2026-12-20T18:24:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T18:20:00+05:30",
+          "margin_minutes": 18,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": null,
+        "withdrawn_candidate": {
+          "previous_run_id": "2026-12-20:WS-218",
+          "replacement_run_id": null,
+          "previous_margin_minutes": 2,
+          "current_margin_minutes": -6,
+          "margin_lost_minutes": 8,
+          "eta_change_minutes": 2,
+          "transfer_change_minutes": 6,
+          "reason": "The latest ETA moved 2 min later. The longest estimated transfer increased by 6 min. The previous backup now falls 6 min short.",
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "new_margin_minutes": -6
+        },
+        "extra_time_preview": {
+          "transfer_band_min_minutes": 23,
+          "transfer_band_max_minutes": 27,
+          "original_arrival_cutoff": "2026-12-20T18:15:00+05:30",
+          "original_margin_minutes": 13,
+          "recommended_run_id": null,
+          "recommended_margin_minutes": null
+        },
+        "no_backup_message": null,
+        "next_action": "Keep monitoring.",
+        "headline": "On track for WS-242.",
+        "reason": "The latest estimated ready time clears the earliest departure by 18 minutes. The latest ETA moved 2 min later. The longest estimated transfer increased by 6 min. The previous backup now falls 6 min short.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    }
+  ],
+  "2026-12-20:WS-242/extra_time": [
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "extra_time",
+      "replay_state": {
+        "step_index": 0,
+        "total_steps": 4,
+        "step_id": "frame_1_fresh_on_track",
+        "synthetic_clock": "2026-12-20T17:35:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:35:00+05:30",
+        "status": "on_track",
+        "status_label": "On track",
+        "freshness": {
+          "state": "fresh",
+          "age_minutes": 0,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 0,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 17,
+          "max_minutes": 21,
+          "extra_time_applied": true
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:05:00+05:30",
+          "latest": "2026-12-20T18:13:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T18:21:00+05:30",
+          "margin_minutes": 29,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": {
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:18:00+05:30",
+            "latest": "2026-12-20T18:18:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_at_destination_scheduled": "2026-12-20T19:31:00+05:30",
+          "transfer_band": {
+            "category": "nearby_known",
+            "inbound_platform": "2",
+            "onward_platform": "3",
+            "min_minutes": 17,
+            "max_minutes": 21,
+            "extra_time_applied": true
+          },
+          "arrival_cutoff": "2026-12-20T17:57:00+05:30",
+          "margin_minutes": 5,
+          "is_next_day": false,
+          "is_provisional": false,
+          "ticket_seat_status": "unverified",
+          "selection_reason": "Earliest remaining service clearing the estimated ready window."
+        },
+        "withdrawn_candidate": null,
+        "extra_time_preview": null,
+        "no_backup_message": null,
+        "next_action": "Keep monitoring.",
+        "headline": "On track for WS-242.",
+        "reason": "The latest estimated ready time clears the earliest departure by 29 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "extra_time",
+      "replay_state": {
+        "step_index": 1,
+        "total_steps": 4,
+        "step_id": "frame_2a_stale_check_1",
+        "synthetic_clock": "2026-12-20T17:46:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:46:00+05:30",
+        "status": "on_track",
+        "status_label": "On track",
+        "freshness": {
+          "state": "stale",
+          "age_minutes": 11,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 8,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T18:00:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 17,
+          "max_minutes": 21,
+          "extra_time_applied": true
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:05:00+05:30",
+          "latest": "2026-12-20T18:21:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T18:21:00+05:30",
+          "margin_minutes": 21,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": null,
+        "withdrawn_candidate": {
+          "previous_run_id": "2026-12-20:WS-218",
+          "replacement_run_id": null,
+          "previous_margin_minutes": 5,
+          "current_margin_minutes": -3,
+          "margin_lost_minutes": 8,
+          "eta_change_minutes": 8,
+          "transfer_change_minutes": 0,
+          "reason": "The latest ETA moved 8 min later. The previous backup now falls 3 min short.",
+          "run_id": "2026-12-20:WS-218",
+          "service_code": "WS-218",
+          "departure_scheduled": "2026-12-20T18:18:00+05:30",
+          "new_margin_minutes": -3
+        },
+        "extra_time_preview": null,
+        "no_backup_message": null,
+        "next_action": "Keep monitoring.",
+        "headline": "On track for WS-242.",
+        "reason": "The latest estimated ready time clears the earliest departure by 21 minutes. The latest ETA moved 8 min later. The previous backup now falls 3 min short.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "extra_time",
+      "replay_state": {
+        "step_index": 2,
+        "total_steps": 4,
+        "step_id": "frame_2b_stale_check_2_headsup",
+        "synthetic_clock": "2026-12-20T17:47:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:47:00+05:30",
+        "status": "on_track",
+        "status_label": "On track",
+        "freshness": {
+          "state": "stale",
+          "age_minutes": 12,
+          "observed_at": "2026-12-20T17:35:00+05:30",
+          "widening_applied_minutes": 8,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "2",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T17:52:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:48:00+05:30",
+            "latest": "2026-12-20T18:00:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "nearby_known",
+          "inbound_platform": "2",
+          "onward_platform": "3",
+          "min_minutes": 17,
+          "max_minutes": 21,
+          "extra_time_applied": true
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:05:00+05:30",
+          "latest": "2026-12-20T18:21:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T18:21:00+05:30",
+          "margin_minutes": 21,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": null,
+        "withdrawn_candidate": null,
+        "extra_time_preview": null,
+        "no_backup_message": null,
+        "next_action": "Keep monitoring.",
+        "headline": "On track for WS-242.",
+        "reason": "The latest estimated ready time clears the earliest departure by 21 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    },
+    {
+      "trip_id": "trip_offline",
+      "is_synthetic": true,
+      "mode": "replay",
+      "corridor_id": "demo-fog-corridor-v1",
+      "interchange_station": {
+        "station_id": "DEMO_JCT",
+        "name": "Demo Junction"
+      },
+      "destination_station": {
+        "station_id": "DEST_SOUTH",
+        "name": "South Terminal"
+      },
+      "transfer_preference": "extra_time",
+      "replay_state": {
+        "step_index": 3,
+        "total_steps": 4,
+        "step_id": "frame_3_eta_and_platform_shift",
+        "synthetic_clock": "2026-12-20T17:49:00+05:30"
+      },
+      "decision": {
+        "evaluated_at": "2026-12-20T17:49:00+05:30",
+        "status": "on_track",
+        "status_label": "On track",
+        "freshness": {
+          "state": "fresh",
+          "age_minutes": 0,
+          "observed_at": "2026-12-20T17:49:00+05:30",
+          "widening_applied_minutes": 0,
+          "source": "synthetic_replay"
+        },
+        "inbound": {
+          "run_id": "2026-12-20:WS-101",
+          "service_code": "WS-101",
+          "train_state": "estimated",
+          "platform": "8",
+          "eta_raw": {
+            "earliest": "2026-12-20T17:56:00+05:30",
+            "latest": "2026-12-20T18:02:00+05:30"
+          },
+          "eta_effective": {
+            "earliest": "2026-12-20T17:56:00+05:30",
+            "latest": "2026-12-20T18:02:00+05:30"
+          }
+        },
+        "transfer_band": {
+          "category": "long_crossing",
+          "inbound_platform": "8",
+          "onward_platform": "3",
+          "min_minutes": 23,
+          "max_minutes": 27,
+          "extra_time_applied": true
+        },
+        "ready_window": {
+          "earliest": "2026-12-20T18:19:00+05:30",
+          "latest": "2026-12-20T18:29:00+05:30"
+        },
+        "original_service": {
+          "run_id": "2026-12-20:WS-242",
+          "service_code": "WS-242",
+          "departure_scheduled": "2026-12-20T18:42:00+05:30",
+          "departure_window": {
+            "earliest": "2026-12-20T18:42:00+05:30",
+            "latest": "2026-12-20T18:42:00+05:30"
+          },
+          "departure_basis": "scheduled_assumption",
+          "platform": "3",
+          "train_state": "estimated",
+          "arrival_cutoff": "2026-12-20T18:15:00+05:30",
+          "margin_minutes": 13,
+          "earliest_shortfall_minutes": 0
+        },
+        "recommended_candidate": null,
+        "withdrawn_candidate": null,
+        "extra_time_preview": null,
+        "no_backup_message": null,
+        "next_action": "Keep monitoring.",
+        "headline": "On track for WS-242.",
+        "reason": "The latest estimated ready time clears the earliest departure by 13 minutes.",
+        "alert_episode": {
+          "episode_id": "ep_0",
+          "state": "none",
+          "consecutive_risk_checks": 0,
+          "consecutive_ontrack_checks": 0,
+          "last_recommended_run_id": null
+        },
+        "latest_alert": null
+      }
+    }
+  ]
+}
