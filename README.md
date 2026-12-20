@@ -1,11 +1,11 @@
-# WinterSafe AI | Fog Mode
+# RailMargin | Fog Mode
 
 **Know when to arrive. Know which train you can still catch.
 Know when your backup plan stops working.**
 
 ![Python](https://img.shields.io/badge/Python-3.12%2B-blue)
 ![AWS](https://img.shields.io/badge/AWS-Serverless-orange)
-![Tests](https://img.shields.io/badge/Automated%20Tests-116%20Passed-brightgreen)
+![Tests](https://img.shields.io/badge/Automated%20Tests-117%20Passed-brightgreen)
 ![HTTP Checks](https://img.shields.io/badge/HTTP%20Checks-67%20Passed-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 ![Data](https://img.shields.io/badge/Dataset-Synthetic-yellow)
@@ -29,11 +29,11 @@ important questions:
 - What happens when railway updates stop arriving?
 - When should I abandon my previous backup plan?
 
-**WinterSafe AI transforms uncertain railway timing information
+**RailMargin transforms uncertain railway timing information
 into actionable passenger decisions.**
 
 Instead of relying on a single estimated arrival time,
-WinterSafe considers arrival uncertainty, observation freshness,
+RailMargin considers arrival uncertainty, observation freshness,
 platform-dependent transfer durations and passenger walking
 preferences to calculate connection feasibility.
 
@@ -64,7 +64,7 @@ preferences to calculate connection feasibility.
 
 ## Benchmark Results
 
-WinterSafe was evaluated against a simplified point-ETA
+RailMargin was evaluated against a simplified point-ETA
 baseline using a fixed 10-minute transfer duration.
 
 The synthetic benchmark contains:
@@ -74,7 +74,7 @@ The synthetic benchmark contains:
 - **10 missed or cancelled original connections**
 - **4 successfully caught original connections**
 
-| Metric | WinterSafe AI | Point-ETA Baseline |
+| Metric | RailMargin | Point-ETA Baseline |
 |---|---:|---:|
 | Timely warnings | **10/10** | 2/10 |
 | Timely warning rate | **100%** | 20% |
@@ -87,7 +87,7 @@ The synthetic benchmark contains:
 
 ### Results
 
-Within the synthetic benchmark, WinterSafe achieved:
+Within the synthetic benchmark, RailMargin achieved:
 
 - An 80-percentage-point improvement in timely warning rate.
 - A 40-percentage-point improvement in workable backup rate.
@@ -96,7 +96,7 @@ Within the synthetic benchmark, WinterSafe achieved:
 
 ### Trade-offs
 
-WinterSafe deliberately prioritizes conservative connection
+RailMargin deliberately prioritizes conservative connection
 feasibility.
 
 This resulted in one unnecessary final warning among four
@@ -146,7 +146,7 @@ estimated timing bounds.
 
 No new observation has arrived for 11 minutes.
 
-WinterSafe widens the upper ETA bound by eight minutes.
+RailMargin widens the upper ETA bound by eight minutes.
 
 - Effective arrival interval: 17:48-18:00.
 - Boarding-ready window: 18:00-18:16.
@@ -187,7 +187,7 @@ to 17:56-18:02 and the inbound platform to Platform 8.
 
 ## Explainable Backup Withdrawal
 
-WinterSafe does not simply replace one train
+RailMargin does not simply replace one train
 recommendation with another.
 
 It explains the change using the underlying
@@ -210,7 +210,7 @@ transfer increased by six minutes.
 Together, these changes removed eight minutes from
 the previous backup's conservative margin.
 
-WinterSafe withdraws the earlier backup and recommends
+RailMargin withdraws the earlier backup and recommends
 a later timing-feasible alternative.
 
 Ticket and seat availability are not verified.
@@ -318,7 +318,7 @@ flowchart TD
     F --> A[Amazon API Gateway]
     A --> L[AWS Lambda API Handler]
     L --> B[Shared Decision Builder]
-    B --> E[WinterSafe Decision Engine]
+    B --> E[RailMargin Decision Engine]
 
     E --> FR[Freshness Analysis]
     E --> TR[Transfer Estimation]
@@ -365,8 +365,9 @@ The SNS topic has a confirmed team email subscription. A scheduled
 `operator_replay` reached its final checkpoint, both application alerts were
 published, and their `event_id` values matched the monitor's CloudWatch logs.
 SNS CloudWatch metrics also recorded notification delivery. The EventBridge
-schedule remains enabled; AWS Amplify hosting and frontend integration remain
-Naitik's work.
+schedule remains enabled, and the React + Vite frontend (`web/`) and AWS
+Amplify build configuration (`amplify.yml`) connect directly to the deployed API
+(with local `:8000` and offline mock modes also supported).
 
 ---
 
@@ -376,7 +377,7 @@ Naitik's work.
 |---|---|
 | Decision engine | Python |
 | API implementation | Python Lambda handlers |
-| Frontend | React, Vite (target integration) |
+| Frontend | React 19, TypeScript, Vite |
 | Cloud infrastructure | AWS SAM |
 | Database | Amazon DynamoDB |
 | Scheduling | Amazon EventBridge Scheduler |
@@ -444,6 +445,18 @@ WinterSafe-AI/
 |   |-- aws-setup-and-runbook.md
 |   `-- submission-checklist.md
 |
+|-- web/
+|   |-- src/
+|   |   |-- api/client.ts
+|   |   |-- components/
+|   |   |-- data/corridor.ts
+|   |   |-- utils/time.ts
+|   |   |-- App.tsx
+|   |   `-- styles.css
+|   |-- index.html
+|   `-- package.json
+|
+|-- amplify.yml
 |-- template.yaml
 |-- README.md
 `-- LICENSE
@@ -613,7 +626,7 @@ docs/assets/
 
 | Verification | Recorded result |
 |---|---:|
-| Automated tests | 116/116 passed |
+| Automated tests | 117/117 passed (116 backend + offline replay parity) |
 | Local HTTP acceptance checks | 67/67 passed |
 | Reference edge cases | 14/14 passed |
 | Production/reference evaluations | 36/36 matched |
@@ -640,10 +653,20 @@ The test suite covers:
 These results establish implementation consistency
 for the tested scenarios.
 
-The backend has been deployed and its replay/manual API smoke tests
-passed against AWS. A scheduled operator replay published SNS alerts with
-matching CloudWatch event IDs. The frontend/Amplify integration remains
-pending.
+The backend has been deployed and all 67 HTTP acceptance checks plus replay/manual
+API smoke tests passed against AWS. A scheduled operator replay published SNS alerts
+with matching CloudWatch event IDs. The mobile-first React + Vite frontend in `web/`
+is implemented and production-built (`amplify.yml` ready for AWS Amplify hosting).
+
+### Run the Frontend Locally
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`. Use the header switcher to target **AWS Live**, **Local :8000**, or **Offline Mock**.
 
 ---
 
@@ -688,7 +711,7 @@ environment secrets or private notification addresses.
 
 ## Limitations
 
-WinterSafe is a focused hackathon prototype.
+RailMargin is a focused hackathon prototype.
 
 - The railway corridor and observations are synthetic.
 - The benchmark contains a limited number of scenarios.
@@ -760,5 +783,60 @@ See [LICENSE](LICENSE) for details.
 
 ---
 
-**WinterSafe AI - Turning uncertain railway timings
+**RailMargin - Turning uncertain railway timings
 into actionable passenger decisions.**
+## Final frontend release & recording
+
+The final interface uses an open, editorial departure-board layout, signed margins,
+a point-ETA baseline comparison, an explainable backup withdrawal, a session decision
+history, downloadable JSON decision/API audit files, and a case-by-case benchmark
+evidence table. AWS cloud execution is the default; offline synthetic replay is available if the API fails; offline snapshots are generated from the same Python production engine
+across all six corridor/pace configurations. The offline mode does not pretend to send requests or SNS alerts.
+
+### One-command frontend deployment (existing backend)
+
+The production frontend can be deployed using a configured AWS CLI profile
+with permission to read the existing CloudFormation stack and manage Amplify Hosting.
+The script validates fixtures, regenerates offline decisions, builds the frontend,
+uploads a ZIP to Amplify and polls until the deployment finishes.
+
+```bash
+# Existing manually deployed Amplify app (recommended for updates)
+AWS_PROFILE=wintersafe AMPLIFY_APP_ID=YOUR_APP_ID ./scripts/deploy_frontend.sh
+
+# Explicitly create a new manual hosting app (first time only)
+AWS_PROFILE=wintersafe CREATE_AMPLIFY_APP=1 ./scripts/deploy_frontend.sh
+```
+
+Use `VITE_API_BASE_URL=https://YOUR_API` to override the stack output, or
+`WINTERSAFE_STACK` / `AWS_REGION` to change the stack/region. Save the printed
+app ID for subsequent deployments. Manual deployments require an Amplify app
+not connected to a Git repository. If using Git-connected Amplify instead,
+configure the monorepo app root as `web` and the API environment variable, then
+use the included `amplify.yml` for automated builds on push.
+See [AWS CLI manual deployment](https://docs.aws.amazon.com/cli/latest/reference/amplify/create-deployment.html).
+Backend deployment and alert monitoring instructions are in [AWS runbook](docs/aws-setup-and-runbook.md).
+Once deployed, validate the public frontend and restrict CORS to the exact hosting
+origin via the existing SAM template (preserve the team email parameter).
+
+### Local frontend
+
+```bash
+cd web
+npm ci
+npm run dev
+```
+
+If the AWS API cannot be reached, choose **Use offline replay instead** in the error message to run the four-checkpoint demonstration.
+
+### Reproducibility and video
+
+```bash
+python3 -m scripts.build_offline_replay
+python3 -m pytest -q
+python3 scripts/validate_fixtures.py --print-benchmark
+cd web && npm run build
+```
+
+See the [final recording script](docs/video-recording-script.md) for the exact narration,
+screen actions, evidence checklist and honest fallback if AWS is unavailable.
