@@ -8,18 +8,21 @@
 ## 1. Pre-Submission Verification
 
 - [x] **Local backend implementation:** API handlers, replay, DynamoDB storage, monitor Lambda, SNS handling, and SAM template exist in the repository.
-- [x] **Local backend tests:** `python3 -m unittest discover -s tests -v` passes.
+- [x] **Automated tests:** `python3 -m pytest -q` passes (117/117, including offline replay parity).
+- [x] **Frontend production build:** `cd web && npm run build` passes.
+- [x] **Production benchmark:** All 36 decision evaluations match the reference; no aggregate metric mismatches.
+- [x] **Final demo duration:** Local final video is 2:58, below the three-minute limit.
 - [x] **Fixture and benchmark validation:** `python3 scripts/validate_fixtures.py --print-benchmark` passes.
 - [x] **AWS backend deployment:** SAM stack deployed in `ap-south-1`; API, Lambdas, DynamoDB, EventBridge Scheduler, and SNS topic are present.
 - [x] **Backend API smoke tests:** Replay and manual modes pass against the deployed API.
 - [x] **SNS confirmation:** Team inbox subscription is confirmed; direct test delivery is reported working.
 - [x] **Scheduled alert correlation:** An `operator_replay` published both SNS alerts; their `event_id` values matched CloudWatch logs.
 
-- [ ] **Full stack smoke test:** Verify Amplify + API Gateway + DynamoDB + EventBridge + SNS email end to end (`scripts/smoke_test_aws.py`).
+- [ ] **Full stack smoke test:** Backend integration and scheduled SNS delivery are recorded above. Recheck the [public Amplify URL](https://railmargin.amplify.app/) from a signed-out browser and run the four replay checkpoints. The API smoke script verifies replay/manual HTTP flows, not browser hosting or SNS delivery.
 - [x] **Benchmark & fixture tests pass** locally (`python3 -m unittest discover -s tests -v` and `python3 scripts/validate_fixtures.py --print-benchmark`).
 - [ ] **AWS credits & cost sanity:** Check AWS Billing / Credits console; ensure no orphaned high-cost resources; confirm EventBridge schedule & DynamoDB on-demand are within free tier / credits.
-- [ ] **Public GitHub repository:** Clean commit history, MIT `LICENSE`, complete `README.md`, no committed secrets/tokens/`.env`.
-- [ ] **Signed-out YouTube video check:** Open the YouTube URL in an **incognito/signed-out** browser window; confirm duration is **under 3:00** and audio/text are legible on mobile & desktop.
+- [ ] **Public GitHub repository:** Public repository and MIT `LICENSE` confirmed; complete the final README and check the full Git history for secrets/tokens before submission.
+- [ ] **Signed-out YouTube video check:** Open the [YouTube demo](https://www.youtube.com/watch?v=iUvzryBqx5A) in an **incognito/signed-out** browser window; confirm duration is **under 3:00** and audio/text are legible on mobile & desktop.
 
 ---
 

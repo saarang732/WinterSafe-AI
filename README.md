@@ -12,6 +12,8 @@ Know when your backup plan stops working.**
 
 Built by **Team Prahar** for WeMakeDevs x AWS Winter Hacks 2026.
 
+**[Live application](https://railmargin.amplify.app/)** · **[YouTube demo (2:58)](https://www.youtube.com/watch?v=iUvzryBqx5A)** · [Run locally](#run-the-frontend-locally) · [Benchmark results](#benchmark-results) · [AWS architecture](#system-architecture)
+
 ---
 
 ## Overview
@@ -45,6 +47,8 @@ preferences to calculate connection feasibility.
 
 ---
 
+![RailMargin application — journey planner with personalized arrival cutoff and connection margin](docs/assets/railmargin-home.png)
+
 ## Key Features
 
 | Feature | Description |
@@ -58,7 +62,7 @@ preferences to calculate connection feasibility.
 | Explainable backup withdrawal | Explains exactly why a previously recommended backup is no longer suitable. |
 | Manual observations | Allows new ETA and platform observations to update decisions. |
 | Deterministic replay | Reproduces a complete fog-disruption scenario. |
-| Scheduled monitoring | AWS infrastructure and monitoring implementation designed for proactive passenger alerts. |
+| Scheduled monitoring | Scheduled monitoring and SNS notifications for operator replay risk events. |
 
 ---
 
@@ -165,7 +169,7 @@ continued uncertainty.
 WS-218 remains timing-feasible with a two-minute
 conservative margin.
 
-The planned monitoring policy issues a heads-up
+The monitoring policy issues a heads-up
 after consecutive qualifying risk checks.
 
 ### Checkpoint 4: 17:49 - Backup Withdrawal
@@ -310,11 +314,11 @@ For implementation details, see the
 
 ## System Architecture
 
-The target AWS deployment uses a serverless architecture.
+RailMargin uses an AWS serverless architecture.
 
 ```mermaid
 flowchart TD
-    U[Passenger] --> F[React and Vite Frontend]
+    U[Passenger] --> F[React and Vite on AWS Amplify]
     F --> A[Amazon API Gateway]
     A --> L[AWS Lambda API Handler]
     L --> B[Shared Decision Builder]
@@ -340,7 +344,7 @@ flowchart TD
 
 | Service | Purpose |
 |---|---|
-| AWS Amplify | Target hosting platform for the React frontend. |
+| AWS Amplify | Hosts the React and Vite frontend; the frontend calls the deployed HTTP API. |
 | Amazon API Gateway | HTTP API endpoints. |
 | AWS Lambda | Trip processing, decision evaluation and monitoring. |
 | Amazon DynamoDB | Trip state, observation snapshots and alert records. |
@@ -354,6 +358,7 @@ flowchart TD
 The backend stack was deployed to `ap-south-1` on
 December 19, 2026 using AWS SAM:
 
+- **Frontend:** [railmargin.amplify.app](https://railmargin.amplify.app/) (AWS Amplify Hosting)
 - **Stack:** `wintersafe-ai-fog-mode`
 - **API base URL:** <https://vs04la5ze9.execute-api.ap-south-1.amazonaws.com>
 - **Deployed:** API Gateway HTTP API, Python 3.12 API and monitor Lambdas,
@@ -365,8 +370,8 @@ The SNS topic has a confirmed team email subscription. A scheduled
 `operator_replay` reached its final checkpoint, both application alerts were
 published, and their `event_id` values matched the monitor's CloudWatch logs.
 SNS CloudWatch metrics also recorded notification delivery. The EventBridge
-schedule remains enabled, and the React + Vite frontend (`web/`) and AWS
-Amplify build configuration (`amplify.yml`) connect directly to the deployed API
+schedule remains enabled, and the React + Vite frontend (`web/`) is hosted on AWS Amplify
+and connects directly to the deployed API
 (with local `:8000` and offline mock modes also supported).
 
 ---
@@ -469,6 +474,7 @@ WinterSafe-AI/
 ### Prerequisites
 
 - Python 3.12 or newer.
+- Node.js 20.19+ or 22.12+ and npm for the frontend.
 - Git.
 - Python virtual environment.
 - AWS credentials and SAM CLI only for cloud deployment.
@@ -516,7 +522,7 @@ python -m pytest tests/ -q
 Verified local result at the evaluation checkpoint:
 
 ```text
-116 passed
+117 passed
 ```
 
 ### 5. Start the Local HTTP API
@@ -656,13 +662,13 @@ for the tested scenarios.
 The backend has been deployed and all 67 HTTP acceptance checks plus replay/manual
 API smoke tests passed against AWS. A scheduled operator replay published SNS alerts
 with matching CloudWatch event IDs. The mobile-first React + Vite frontend in `web/`
-is implemented and production-built (`amplify.yml` ready for AWS Amplify hosting).
+is production-built and hosted on AWS Amplify; `amplify.yml` supports repeatable builds.
 
 ### Run the Frontend Locally
 
 ```bash
 cd web
-npm install
+npm ci
 npm run dev
 ```
 
@@ -770,8 +776,8 @@ ChatGPT was used as an AI-assisted development tool
 for algorithm development, debugging, testing and
 documentation.
 
-Additional AI development tools used by team members
-should be disclosed in the final submission.
+The final demo uses Kokoro neural text-to-speech via `kokoro-js` for narration.
+Additional AI development tools used by team members should be disclosed in the final submission.
 
 ---
 
